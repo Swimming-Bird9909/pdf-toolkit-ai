@@ -27,15 +27,7 @@ Disallow: /*.json$      # except sitemap.xml handled below
 Disallow: /test_*
 Disallow: /playwright-cli.json
 
-# === AI bots (explicit allow to encourage indexing for AI search) ==================
-User-agent: GPTBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Google-Extended
-Allow: /
+# 搜索与训练爬虫统一继承上述公开页面规则。私有及开发路径同样受限制。
 
 # === Sitemaps =======================================================================
 Sitemap: https://wezzik.com/sitemap.xml
