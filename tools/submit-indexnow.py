@@ -40,7 +40,7 @@ def opener():
             proxies[scheme] = env
     if proxies:
         return urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
-    return urllib.request
+    return urllib.request.build_opener()
 
 
 def find_key():
