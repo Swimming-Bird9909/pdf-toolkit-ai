@@ -6,10 +6,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://vc.wezzik.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-<title>PDF to PNG / JPG Converter — Free, No Upload | PDF Toolkit AI</title>
-<meta name="description" content="Turn every PDF page into a PNG, JPG or WebP image, downloaded as one ZIP. Runs in your browser. No signup, no upload, no resolution loss." />
-<meta property="og:title" content="PDF to PNG / JPG Converter — Free, No Upload | PDF Toolkit AI" />
-<meta property="og:description" content="Turn every PDF page into a PNG, JPG or WebP image, downloaded as one ZIP. Runs in your browser. No signup, no upload, no resolution loss." />
+<title>PDF to JPG Converter – Export One Page or All Pages | Wezzik</title>
+<meta name="description" content="Save PDF pages as JPG online. Convert a single page, a page range, or the whole PDF to JPG, PNG, or WebP. Download the images in a ZIP. Your PDF stays on your device." />
+<meta property="og:title" content="PDF to JPG Converter – Export One Page or All Pages | Wezzik" />
+<meta property="og:description" content="Save PDF pages as JPG online. Convert a single page, a page range, or the whole PDF to JPG, PNG, or WebP. Download the images in a ZIP. Your PDF stays on your device." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://wezzik.com/tools/pdf-to-image.html" />
   <link rel="alternate" hreflang="en" href="https://wezzik.com/tools/pdf-to-image.html" />
@@ -113,8 +113,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://wezzik.com/tools/pdf-to-image.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PDF to PNG / JPG Converter — Free, No Upload | PDF Toolkit AI" />
-<meta name="twitter:description" content="Turn every PDF page into a PNG, JPG or WebP image, downloaded as one ZIP. Runs in your browser. No signup, no upload, no resolution loss." />
+<meta name="twitter:title" content="PDF to JPG Converter – Export One Page or All Pages | Wezzik" />
+<meta name="twitter:description" content="Save PDF pages as JPG online. Convert a single page, a page range, or the whole PDF to JPG, PNG, or WebP. Download the images in a ZIP. Your PDF stays on your device." />
 </head>
 <body>
 
@@ -150,8 +150,8 @@
 <header class="tool-hero">
   <div class="container">
     <div class="hero-badges"><span class="dot"></span><span>100% private — files stay in your browser</span></div>
-    <h1>Convert PDF pages to images</h1>
-    <p>Render every PDF page to PNG, JPG, or WebP. Bulk download as ZIP.</p>
+    <h1>Convert PDF to JPG, PNG, or WebP</h1>
+    <p>Save one PDF page or an entire document as images. Choose JPG for sharing, PNG for screenshots and charts, or WebP for the web. Download the images in one ZIP.</p>
   </div>
 </header>
 
@@ -161,14 +161,14 @@
       <span class="icon">📄</span>
       <h3>Drop your PDF here</h3>
       <p>or click to browse · max 50MB (free) / 500MB (pro)</p>
-      <input type="file" accept="application/pdf,.pdf" multiple />
+      <input type="file" accept="application/pdf,.pdf" aria-label="Choose a PDF" />
     </div>
 
     <div class="options-panel" id="options">
       <p class="soft">Loading options…</p>
     </div>
 
-    <div class="file-list" id="fileList"></div>
+    <div class="file-list" id="fileList" role="status"></div>
 
     <div class="actions">
       <button id="btnRun" class="btn btn-primary btn-lg" disabled>Process</button>
@@ -180,12 +180,15 @@
       <div class="progress"><div class="progress-bar"></div></div>
     </div>
 
-    <div class="result" id="result"></div>
+    <div class="result" id="result" aria-live="polite"></div>
   </div>
 
   <section class="prose">
     <h2>About this tool</h2>
     <p>Convert each PDF page to PNG, JPG, or WebP. Bulk download as ZIP. 100% private, runs in your browser.</p>
+    <h3>How do I save a single PDF page as a JPG?</h3>
+    <p>Open a PDF, choose <strong>JPG</strong>, select <strong>Custom range</strong> under Pages, and enter a page number such as <code>3</code>. Select <strong>Convert to Images</strong>, download the ZIP, and extract the JPG. Adjust the resolution if small text looks soft.</p>
+    <p>Using a Mac? See <a href="/blog/pdf-to-image-guide.html">how to save a PDF page as a JPG in Preview</a>.</p>
     <h3>Privacy</h3>
     <p>Everything runs in your browser using pdf-lib and pdf.js. Your file never touches a server. Open DevTools → Network and you'll see zero traffic from this page.</p>
     <h3>Tips</h3>
@@ -288,7 +291,7 @@
 </footer>
 
 <script defer src="../js/main.js?v=12.32"></script>
-<script defer src="../js/tools/pdf-to-image.js"></script>
+<script defer src="../js/tools/pdf-to-image.js?v=20261201"></script>
   <script defer src="/js/feedback.js"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>

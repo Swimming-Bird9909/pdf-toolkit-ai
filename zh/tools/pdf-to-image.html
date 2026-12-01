@@ -6,10 +6,10 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://vc.wezzik.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-<title>PDF 转 PNG / JPG 免费 — 不上传无损 | PDF Toolkit AI</title>
-<meta name="description" content="把 PDF 每一页转成 PNG、JPG 或 WebP 图片，打包成一个 ZIP 下载。浏览器内运行。无需注册、不上传、分辨率不损失。" />
-<meta property="og:title" content="PDF 转 PNG / JPG 免费 — 不上传无损 | PDF Toolkit AI" />
-<meta property="og:description" content="把 PDF 每一页转成 PNG、JPG 或 WebP 图片，打包成一个 ZIP 下载。浏览器内运行。无需注册、不上传、分辨率不损失。" />
+<title>PDF 转 JPG 图片｜单页、指定页或整份转换 - Wezzik</title>
+<meta name="description" content="把一页、指定页码范围或整份 PDF 保存为 JPG、PNG 或 WebP 图片。可调分辨率，结果打包为 ZIP 下载，原文件在浏览器内处理。" />
+<meta property="og:title" content="PDF 转 JPG 图片｜单页、指定页或整份转换 - Wezzik" />
+<meta property="og:description" content="把一页、指定页码范围或整份 PDF 保存为 JPG、PNG 或 WebP 图片。可调分辨率，结果打包为 ZIP 下载，原文件在浏览器内处理。" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://wezzik.com/zh/tools/pdf-to-image.html" />
   <link rel="alternate" hreflang="zh" href="https://wezzik.com/zh/tools/pdf-to-image.html" />
@@ -113,8 +113,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://wezzik.com/zh/tools/pdf-to-image.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PDF 转 PNG / JPG 免费 — 不上传无损 | PDF Toolkit AI" />
-<meta name="twitter:description" content="把 PDF 每一页转成 PNG、JPG 或 WebP 图片，打包成一个 ZIP 下载。浏览器内运行。无需注册、不上传、分辨率不损失。" />
+<meta name="twitter:title" content="PDF 转 JPG 图片｜单页、指定页或整份转换 - Wezzik" />
+<meta name="twitter:description" content="把一页、指定页码范围或整份 PDF 保存为 JPG、PNG 或 WebP 图片。可调分辨率，结果打包为 ZIP 下载，原文件在浏览器内处理。" />
 </head>
 <body>
 
@@ -150,8 +150,8 @@
 <header class="tool-hero">
   <div class="container">
     <div class="hero-badges"><span class="dot"></span><span>100% 隐私 — 文件始终留在你的浏览器</span></div>
-    <h1>把 PDF 转成图片</h1>
-    <p>将 PDF 每一页渲染为 PNG、JPG 或 WebP。批量下载为 ZIP。</p>
+    <h1>PDF 转 JPG、PNG 或 WebP</h1>
+    <p>可把 PDF 的一页或整份文件保存为图片。分享时可选 JPG，图表可选 PNG，网页用图可选 WebP。生成的图片会打包成 ZIP。</p>
   </div>
 </header>
 
@@ -161,14 +161,14 @@
       <span class="icon">📄</span>
       <h3>将 PDF 拖到这里</h3>
       <p>或点击浏览 · 最大 50MB（免费）/ 500MB（专业版）</p>
-      <input type="file" accept="application/pdf,.pdf" multiple />
+      <input type="file" accept="application/pdf,.pdf" aria-label="选择一个 PDF" />
     </div>
 
     <div class="options-panel" id="options">
       <p class="soft">正在加载选项…</p>
     </div>
 
-    <div class="file-list" id="fileList"></div>
+    <div class="file-list" id="fileList" role="status"></div>
 
     <div class="actions">
       <button id="btnRun" class="btn btn-primary btn-lg" disabled>开始处理</button>
@@ -180,12 +180,15 @@
       <div class="progress"><div class="progress-bar"></div></div>
     </div>
 
-    <div class="result" id="result"></div>
+    <div class="result" id="result" aria-live="polite"></div>
   </div>
 
   <section class="prose">
     <h2>关于此工具</h2>
     <p>将 PDF 每一页转换为 PNG、JPG 或 WebP。批量下载为 ZIP。100% 隐私，运行于你的浏览器中。</p>
+    <h3>如何把 PDF 的某一页保存为 JPG？</h3>
+    <p>打开 PDF，选择 <strong>JPG</strong>，把页码设为自定义范围，输入单个页码，例如 <code>3</code>。转换后下载并解压 ZIP，即可得到这一页的 JPG。如果小字发虚，可提高分辨率后重试。</p>
+    <p>使用苹果电脑时，也可以参考<a href="/zh/blog/pdf-to-image-guide.html">用「预览」把 PDF 保存为 JPG 的步骤</a>。</p>
     <h3>隐私</h3>
     <p>一切都在你的浏览器中使用 pdf-lib 和 pdf.js 完成。你的文件从不接触服务器。打开开发者工具 → 网络，你会看到本页面零流量。</p>
     <h3>技巧</h3>
@@ -288,7 +291,7 @@
 </footer>
 
 <script defer src="/js/main.js?v=12.32"></script>
-<script defer src="/js/tools/pdf-to-image.js"></script>
+<script defer src="/js/tools/pdf-to-image.js?v=20261201"></script>
   <script defer src="/js/feedback.js"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>

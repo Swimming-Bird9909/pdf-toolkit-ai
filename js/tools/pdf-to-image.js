@@ -11,7 +11,7 @@
   document.getElementById('options').innerHTML = `
     <div class="grid grid-2">
       <div class="field">
-        <label>Image format</label>
+        <label for="fmt">Image format</label>
         <select id="fmt">
           <option value="png">PNG (lossless)</option>
           <option value="jpeg" selected>JPG (smaller)</option>
@@ -19,7 +19,7 @@
         </select>
       </div>
       <div class="field">
-        <label>Resolution (DPI scale)</label>
+        <label for="dpi">Resolution (DPI scale)</label>
         <select id="dpi">
           <option value="1">Standard (1x)</option>
           <option value="1.5" selected>High (1.5x)</option>
@@ -28,18 +28,18 @@
         </select>
       </div>
       <div class="field" id="qualityField">
-        <label>JPEG quality (1-100)</label>
+        <label for="quality">JPEG quality (1-100)</label>
         <input type="number" id="quality" min="10" max="100" value="85" />
       </div>
       <div class="field">
-        <label>Pages</label>
+        <label for="pages">Pages</label>
         <select id="pages">
           <option value="all" selected>All pages</option>
           <option value="custom">Custom range (e.g. 1-3,5)</option>
         </select>
       </div>
       <div class="field" id="rangeField" style="display:none; grid-column:1/-1;">
-        <label>Page range</label>
+        <label for="range">Page range</label>
         <input type="text" id="range" placeholder="1-3, 5, 7-9" value="1-3" />
       </div>
     </div>

@@ -8,14 +8,14 @@
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<title>如何将 PDF 拆分为单独的页面（3 种方法）— PDF Toolkit AI</title>
-<meta name="description" content="了解如何按章节指定页码范围、仅提取需要的几页，或每隔指定页数拆分一次。跟着实例选择适合的方式，并用在线工具下载结果。" />
+<title>如何拆分 PDF 文件｜按页、按范围或按固定页数 - Wezzik</title>
+<meta name="description" content="学习如何把 PDF 一页一份地拆开，或只提取指定页码。用财报章节和多张发票举例，说明单页、按范围与固定页数拆分的区别。" />
 <link rel="canonical" href="https://wezzik.com/zh/blog/split-pdf-guide.html" />
   <link rel="alternate" hreflang="zh" href="https://wezzik.com/zh/blog/split-pdf-guide.html" />
   <link rel="alternate" hreflang="en" href="https://wezzik.com/blog/split-pdf-guide.html" />
   <link rel="alternate" hreflang="x-default" href="https://wezzik.com/blog/split-pdf-guide.html" />
-<meta property="og:title" content="如何将 PDF 拆分为单独的页面（3 种方法）" />
-<meta property="og:description" content="了解如何按章节指定页码范围、仅提取需要的几页，或每隔指定页数拆分一次。跟着实例选择适合的方式，并用在线工具下载结果。" />
+<meta property="og:title" content="如何拆分 PDF 文件｜按页、按范围或按固定页数 - Wezzik" />
+<meta property="og:description" content="学习如何把 PDF 一页一份地拆开，或只提取指定页码。用财报章节和多张发票举例，说明单页、按范围与固定页数拆分的区别。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://wezzik.com/zh/blog/split-pdf-guide.html" />
 <meta name="robots" content="index, follow" />
@@ -25,19 +25,42 @@
 <link rel="stylesheet" href="/css/style.css?v=12.40" />
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"Article",
-  "@id":"https://wezzik.com/zh/blog/split-pdf-guide.html#article",
-  "headline":"如何将 PDF 拆分为单独的页面（3 种方法）",
-  "description":"分步介绍按页码范围拆分 PDF、提取单页，以及每 N 页自动拆分的方法。",
-  "mainEntityOfPage":{"@type":"WebPage","@id":"https://wezzik.com/zh/blog/split-pdf-guide.html"},
-  "image":{"@type":"ImageObject","url":"https://wezzik.com/assets/og-image.png","width":1200,"height":630},
-  "author":{"@type":"Organization","@id":"https://wezzik.com/#organization","name":"PDF Toolkit AI","url":"https://wezzik.com/zh/about.html"},
-  "publisher":{"@type":"Organization","@id":"https://wezzik.com/#organization","name":"PDF Toolkit AI","url":"https://wezzik.com/"},
-  "inLanguage":"zh-CN",
-  "keywords":["拆分 PDF","提取 PDF 页面","隐私 PDF 工具","浏览器本地处理"],
-  "datePublished":"2026-08-07",
-  "dateModified":"2026-09-08"
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://wezzik.com/zh/blog/split-pdf-guide.html#article",
+  "headline": "如何拆分 PDF 文件｜按页、按范围或按固定页数 - Wezzik",
+  "description": "学习如何把 PDF 一页一份地拆开，或只提取指定页码。用财报章节和多张发票举例，说明单页、按范围与固定页数拆分的区别。",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://wezzik.com/zh/blog/split-pdf-guide.html"
+  },
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://wezzik.com/assets/og-image.png",
+    "width": 1200,
+    "height": 630
+  },
+  "author": {
+    "@type": "Organization",
+    "@id": "https://wezzik.com/#organization",
+    "name": "PDF Toolkit AI",
+    "url": "https://wezzik.com/zh/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://wezzik.com/#organization",
+    "name": "PDF Toolkit AI",
+    "url": "https://wezzik.com/"
+  },
+  "inLanguage": "zh-CN",
+  "keywords": [
+    "拆分 PDF",
+    "提取 PDF 页面",
+    "隐私 PDF 工具",
+    "浏览器本地处理"
+  ],
+  "datePublished": "2026-08-07",
+  "dateModified": "2026-12-01"
 }
 </script>
 <script type="application/ld+json">
@@ -45,9 +68,9 @@
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
-    {"@type":"Question","name":"拆分文件会保留书签吗？","acceptedAnswer":{"@type":"Answer","text":"落在被提取页码范围内的书签会保留，指向范围外页面的书签会被移除。"}},
+    {"@type":"Question","name":"拆分文件会保留书签吗？","acceptedAnswer":{"@type":"Answer","text":"拆分工具会把页面复制到新 PDF。如需保留原文档的目录或书签，请打开输出文件核对。"}},
     {"@type":"Question","name":"可以拆分受密码保护的 PDF 吗？","acceptedAnswer":{"@type":"Answer","text":"不可以。请先解锁 PDF 并另存为无密码文件，然后再拆分。"}},
-    {"@type":"Question","name":"最大 PDF 文件大小是多少？","acceptedAnswer":{"@type":"Answer","text":"实际限制约为 500 MB，并取决于浏览器可用内存；更大的文件建议分批处理。"}},
+    {"@type":"Question","name":"最大 PDF 文件大小是多少？","acceptedAnswer":{"@type":"Answer","text":"免费版文件上限为 50 MB，实际能处理的大小还取决于浏览器的可用内存。"}},
     {"@type":"Question","name":"拆分会降低 PDF 质量吗？","acceptedAnswer":{"@type":"Answer","text":"不会。拆分只是把页面对象复制到新的 PDF 容器，不会重新压缩文字、图片或矢量图形。"}}
   ]
 }
@@ -55,8 +78,8 @@
   <script async src="/js/analytics.js?v=12.28"></script>
 <meta property="og:image" content="https://wezzik.com/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="如何将 PDF 拆分为单独的页面（3 种方法）" />
-<meta name="twitter:description" content="了解如何按章节指定页码范围、仅提取需要的几页，或每隔指定页数拆分一次。跟着实例选择适合的方式，并用在线工具下载结果。" />
+<meta name="twitter:title" content="如何拆分 PDF 文件｜按页、按范围或按固定页数 - Wezzik" />
+<meta name="twitter:description" content="学习如何把 PDF 一页一份地拆开，或只提取指定页码。用财报章节和多张发票举例，说明单页、按范围与固定页数拆分的区别。" />
 <meta name="twitter:image" content="https://wezzik.com/assets/og-image.png" />
 </head>
 <body>
@@ -88,8 +111,8 @@
       <span class="dot"></span>
       <span>✂️ 拆分工作流</span>
     </div>
-    <h1>如何将 PDF 拆分为单独的页面<br/><span class="grad">— 3 种可靠方法</span></h1>
-    <p>你有一份 50 页的合同，但只需要第 12-15 页。或者你需要把每一页拆成单独的文件以便分别审阅。下面教你如何拆分任意 PDF，而无需付费买 Acrobat，或上传到可疑网站。</p>
+    <h1>如何拆分 PDF 文件<br/><span class="grad">按页、按范围或按固定页数</span></h1>
+    <p>只想分享报告第 12 至 15 页时，选择按页码范围拆分并输入 <code>12-15</code>。要一页生成一个 PDF，就选择每 N 页拆分并输入 <code>1</code>。</p>
     <div class="hero-cta" style="justify-content:center;">
       <a href="/zh/tools/split.html" class="btn btn-primary btn-lg">试试拆分工具 →</a>
       <a href="/zh/blog/" class="btn btn-ghost btn-lg">← 所有文章</a>
@@ -153,10 +176,12 @@
     <h2>隐私检查</h2>
     <p>我们的拆分器使用 <strong>pdf-lib</strong>，一个完全在浏览器中运行的 JavaScript 库。你的 PDF 永远不会上传到任何服务器。这很重要，因为拆分操作常用于敏感文档 —— 法律合同、医疗记录、财务报表。打开浏览器的开发者工具（F12 > 网络标签），你会看到零文件上传流量。</p>
 
+    <h2>发票页数不同时怎么拆？</h2>
+    <p>可以输入 <code>1, 2-3, 4</code>。工具会分别生成第 1 页、第 2 至 3 页和第 4 页的 PDF，避免把跨两页的发票分开。</p>
     <h2>常见问题</h2>
-    <p><strong>拆分文件会保留书签吗？</strong><br/>落在被提取页码范围内的书签会保留。指向范围外页面的书签会被移除。</p>
+    <p><strong>拆分文件会保留书签吗？</strong><br/>拆分工具会把页面复制到新 PDF。如需保留原文档的目录或书签，请打开输出文件核对。</p>
     <p><strong>能拆分加密（受密码保护）的 PDF 吗？</strong><br/>不能 —— 先解锁（用 Acrobat 打开，去掉密码重新保存），再拆分。</p>
-    <p><strong>最大文件大小是多少？</strong><br/>实际上约 500 MB（受浏览器内存限制）。更大的文件请分批拆分。</p>
+    <p><strong>最大文件大小是多少？</strong><br/>免费版文件上限为 50 MB，实际能处理的大小还取决于浏览器的可用内存。</p>
     <p><strong>拆分会降低质量吗？</strong><br/>不会。拆分是无损操作 —— 它只是把页面对象复制进新的 PDF 容器。文字、图片和矢量图形都原封不动。</p>
 
     <p style="margin-top:40px; text-align:center;">
