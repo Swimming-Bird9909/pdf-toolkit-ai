@@ -41,6 +41,7 @@
 <meta name="twitter:title" content="Why does the site switch back to Chinese? (And how we fixed it)" />
 <meta name="twitter:description" content="English flips back to Chinese after refresh in Safari/Firefox? Here&#x27;s the root cause and the fix." />
 <meta name="twitter:image" content="https://wezzik.com/assets/og-image.png" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2353861479442421" crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -114,7 +115,7 @@
       <li><strong>The address is always the source of truth.</strong> Even with no memory at all, the URL you're on decides the language. Bookmark <code>wezzik.com</code> for English or <code>wezzik.com/zh/</code> for Chinese and it can never "flip" on you.</li>
       <li><strong>We removed a stuck loading state</strong> on the switcher so the click always feels instant.</li>
     </ol>
-    <p>No accounts, no upload, no tracking — just a tiny cookie that says "this visitor prefers English".</p>
+    <p>The language switcher uses a small cookie that says "this visitor prefers English".</p>
 
     <h2>How to make sure English sticks for you</h2>
     <ol>
@@ -127,7 +128,7 @@
     <h2>FAQ</h2>
     <p><strong>Is my PDF data affected by this?</strong><br/>No. The language setting is completely separate from file processing. Every tool still runs 100% in your browser — your files never leave your device.</p>
     <p><strong>Why was it fine in Chrome but not Safari/Firefox?</strong><br/>Chrome allows localStorage even under stricter defaults; Safari and Firefox (and most privacy modes) restrict it. We switched to cookies precisely because cookies are respected across all of them.</p>
-    <p><strong>Does this mean you're tracking me?</strong><br/>No. The only thing the cookie stores is your language preference (<code>en</code> or <code>zh</code>). There's no identifier, no analytics tie-in, and nothing is sent anywhere except back to our own server to serve the right page.</p>
+    <p><strong>Does this mean you're tracking me?</strong><br/>The only thing the language cookie stores is your language preference (<code>en</code> or <code>zh</code>). There's no identifier, no analytics tie-in, and nothing is sent anywhere except back to our own server to serve the right page.</p>
     <p><strong>What if I want Chinese back?</strong><br/>Click <strong>中文</strong> in the switcher. It saves the same way and sticks just as reliably.</p>
 
     <p style="margin-top:40px; text-align:center;">
