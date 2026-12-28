@@ -1,8 +1,4 @@
-/* ==========================================================================
-   extract-images.js — Pull every image embedded in a PDF
-   Strategy: parse PDF raw with pdf.js and pull XObject images.
-   Falls back to per-page render if no embedded images found.
-   ========================================================================== */
+/* 在本地提取可解码的内嵌图片，按所选格式重新编码。 */
 (function () {
   'use strict';
 
@@ -13,15 +9,14 @@
   document.getElementById('options').innerHTML = `
     <div class="grid grid-2">
       <div class="field">
-        <label>Output format</label>
+        <label for="fmt">Output format</label>
         <select id="fmt">
-          <option value="original" selected>Keep original format</option>
-          <option value="png">Convert all to PNG</option>
+          <option value="png" selected>Convert all to PNG</option>
           <option value="jpeg">Convert all to JPG</option>
         </select>
       </div>
       <div class="field">
-        <label>Minimum size (skip tiny logos)</label>
+        <label for="minSize">Minimum size (skip tiny logos)</label>
         <select id="minSize">
           <option value="0">No filter</option>
           <option value="50">50×50 px</option>
@@ -77,9 +72,15 @@
 
           let img;
           try {
-            img = await page.objs.get(imgName);
+            // 内联图片直接携带像素，共用图片采用文档级缓存。
+            if (fn === pdfjs.OPS.paintInlineImageXObject) {
+              img = imgName;
+            } else {
+              const store = imgName.startsWith('g_') ? commonObjs : objs;
+              img = await new Promise(resolve => store.get(imgName, resolve));
+            }
           } catch (e) { continue; }
-          if (!img || !img.data) continue;
+          if (!img || (!img.data && !img.bitmap)) continue;
 
           // Determine dimensions
           const w = img.width || (img.bitmap && img.bitmap.width);
@@ -157,7 +158,6 @@
   });
 
   async function canvasToBlob(canvas, fmt) {
-    if (fmt === 'original') return new Promise(res => canvas.toBlob(res, 'image/png'));
     const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
     const quality = fmt === 'jpeg' ? 0.92 : undefined;
     return new Promise(res => canvas.toBlob(res, mime, quality));

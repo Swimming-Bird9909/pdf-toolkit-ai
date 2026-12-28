@@ -2021,3 +2021,12 @@ img { max-width: 100%; display: block; }
 @media (max-width: 520px) { .newsletter-form { flex-direction: column; } .newsletter-form button { width: 100%; } }
 [data-theme="dark"] .summary-subsection { background: var(--bg-soft); }
 [data-theme="dark"] .summary-tldr { border-left-color: var(--brand); }
+/* 为窄屏导航的语言、主题和主操作保留空间。 */
+@media (max-width: 540px) {
+  .navbar .brand { gap: 0; min-height: 44px; }
+  .navbar .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .navbar .nav-cta { gap: 6px; }
+  .navbar .nav-cta .btn-sm { font-size: 13px; padding: 8px 10px; min-height: 40px; white-space: nowrap; }
+  .navbar .lang-switch__opt { min-height: 32px; }
+  .navbar .nav-inner { width: 100%; max-width: none; padding-inline: 10px; }
+}

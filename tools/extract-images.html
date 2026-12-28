@@ -6,17 +6,17 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://vc.wezzik.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-<title>Extract Images from PDF Free — Original Quality | PDF Toolkit AI</title>
-<meta name="description" content="Pull every embedded image from a PDF at full original resolution, downloaded as one ZIP. Runs in your browser. No signup, no upload, no screenshots." />
-<meta property="og:title" content="Extract Images from PDF Free — Original Quality | PDF Toolkit AI" />
-<meta property="og:description" content="Pull every embedded image from a PDF at full original resolution, downloaded as one ZIP. Runs in your browser. No signup, no upload, no screenshots." />
+<title>Extract Images from PDF to PNG or JPG | PDF Toolkit AI</title>
+<meta name="description" content="Extract embedded PDF images to PNG or JPG in your browser. Filter small icons by size and download a ZIP without uploading your PDF or creating an account." />
+<meta property="og:title" content="Extract Images from PDF to PNG or JPG | PDF Toolkit AI" />
+<meta property="og:description" content="Extract embedded PDF images to PNG or JPG in your browser. Filter small icons by size and download a ZIP without uploading your PDF or creating an account." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://wezzik.com/tools/extract-images.html" />
   <link rel="alternate" hreflang="en" href="https://wezzik.com/tools/extract-images.html" />
   <link rel="alternate" hreflang="x-default" href="https://wezzik.com/tools/extract-images.html" />
 <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
-<link rel="preload" as="style" href="../css/style.css?v=12.40">
-<link rel="stylesheet" href="../css/style.css?v=12.40" />
+<link rel="preload" as="style" href="../css/style.css?v=12.41">
+<link rel="stylesheet" href="../css/style.css?v=12.41" />
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -49,12 +49,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Pull every image embedded in a PDF out as a ZIP of JPGs / PNGs. No upload, runs in your browser.",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "ratingCount": "1284"
-  }
+  "description": "Extract supported images locally as a ZIP of PNG or JPG files."
 }
 </script>
 
@@ -68,7 +63,7 @@
       "name": "Can I extract images from a PDF without losing quality?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We pull the original embedded images (not screenshots), so the full resolution is preserved."
+        "text": "PNG stores decoded pixels losslessly. JPG may lose detail. Both formats are re-encoded."
       }
     },
     {
@@ -92,7 +87,7 @@
       "name": "Can I extract images from a scanned PDF?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A scanned PDF is already one big image. Use our OCR tool if you need the text instead."
+        "text": "A scan may contain one picture per page. Export whole pages if you need the exact layout."
       }
     }
   ]
@@ -107,8 +102,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://wezzik.com/tools/extract-images.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Extract Images from PDF Free — Original Quality | PDF Toolkit AI" />
-<meta name="twitter:description" content="Pull every embedded image from a PDF at full original resolution, downloaded as one ZIP. Runs in your browser. No signup, no upload, no screenshots." />
+<meta name="twitter:title" content="Extract Images from PDF to PNG or JPG | PDF Toolkit AI" />
+<meta name="twitter:description" content="Extract embedded PDF images to PNG or JPG in your browser. Filter small icons by size and download a ZIP without uploading your PDF or creating an account." />
 </head>
 <body>
 
@@ -128,7 +123,7 @@
     </div>
     <div class="nav-cta">
       <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
-      <a href="../tools/compress.html" class="btn btn-primary btn-sm">Get started</a>
+      <a href="#dz" class="btn btn-primary btn-sm">Select PDF</a>
     </div>
   </div>
 </nav>
@@ -143,17 +138,17 @@
   <div class="container">
     <div class="hero-badges"><span class="dot"></span><span>100% private — files stay in your browser</span></div>
     <h1>Extract images from a PDF</h1>
-    <p>Pull every image embedded in any PDF. Download as ZIP. Originals preserved.</p>
+    <p>Save supported embedded images as PNG or JPG in a single ZIP.</p>
   </div>
 </header>
 
 <main class="container">
   <div class="workspace">
-    <div class="dropzone" id="dz">
+    <div class="dropzone" id="dz" style="scroll-margin-top:100px">
       <span class="icon">📄</span>
       <h3>Drop your PDF here</h3>
       <p>or click to browse · max 50MB (free) / 500MB (pro)</p>
-      <input type="file" accept="application/pdf,.pdf" multiple />
+      <input type="file" accept="application/pdf,.pdf" aria-label="Choose one PDF file" />
     </div>
 
     <div class="options-panel" id="options">
@@ -177,20 +172,20 @@
 
   <section class="prose">
     <h2>About this tool</h2>
-    <p>Pull every image embedded in a PDF. Download originals or convert to PNG/JPG. Free, private, no upload.</p>
+    <p>The default filter skips images under 100 pixels on either side. Select No filter to include small logos.</p>
     <h3>Privacy</h3>
-    <p>Everything runs in your browser using pdf-lib and pdf.js. Your file never touches a server. Open DevTools → Network and you'll see zero traffic from this page.</p>
+    <p>Extraction runs locally. Loading the software may require a network connection.</p>
     <h3>Tips</h3>
     <ul>
       <li>Use Chrome, Edge, or Safari for the best performance.</li>
       <li>For very large files (100+ pages), close other tabs to free RAM.</li>
-      <li>Need batch processing? Upgrade to Pro — unlimited files, up to 500MB each.</li>
+      <li>For a chart with text, export the whole page first.</li>
     </ul>
       <h2 class="section-title">Frequently asked questions</h2>
       <div class="faq">
         <details>
           <summary>Can I extract images from a PDF without losing quality?</summary>
-          <p>Yes. We pull the original embedded images (not screenshots), so the full resolution is preserved.</p>
+          <p>PNG stores decoded pixels losslessly. JPG may lose detail. Both formats are re-encoded.</p>
         </details>
         <details>
           <summary>What format are the extracted images saved as?</summary>
@@ -202,7 +197,7 @@
         </details>
         <details>
           <summary>Can I extract images from a scanned PDF?</summary>
-          <p>A scanned PDF is already one big image. Use our OCR tool if you need the text instead.</p>
+          <p>A scan may contain one picture per page. Export whole pages if you need the exact layout.</p>
         </details>
       </div>
 
@@ -255,7 +250,7 @@
       <a class="card tool-card" href="../blog/extract-images-from-pdf.html">
         <div class="icon">📘</div>
         <h3>How to extract images from a PDF (3 ways)</h3>
-        <p>Three reliable ways to pull every image out of a PDF, including scanned documents, with privacy-first tools. Free, no signup, runs in your browser.</p>
+        <p>Extract embedded photos from a PDF as PNG or JPG in a ZIP. Learn when to export a scanned page, how to keep chart labels and why small images may be missing.</p>
         <span class="arrow">↗</span>
       </a>
       <a class="card tool-card" href="../blog/ocr-scanned-pdf.html">
@@ -280,7 +275,7 @@
 </footer>
 
 <script defer src="../js/main.js?v=12.32"></script>
-<script defer src="../js/tools/extract-images.js"></script>
+<script defer src="../js/tools/extract-images.js?v=20261228"></script>
   <script defer src="/js/feedback.js"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>

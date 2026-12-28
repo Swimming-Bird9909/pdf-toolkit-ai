@@ -5,6 +5,10 @@
 
 🌐 **Live site:** https://wezzik.com
 
+## Choosing a PDF workflow
+
+To save separate photos, try [extracting embedded PDF images](https://wezzik.com/tools/extract-images.html). If labels disappear or you have a scanned page, use the [three-method guide](https://wezzik.com/blog/extract-images-from-pdf.html) to decide when to render a page instead. To keep selectable text and only share certain pages, [split the PDF by page range](https://wezzik.com/tools/split.html).
+
 ## ✨ 功能
 
 | # | 工具 | 对应长尾关键词 | 竞争度 |

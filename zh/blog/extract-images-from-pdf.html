@@ -8,38 +8,38 @@
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
-<title>如何从 PDF 中提取图片（3 种方法）— PDF Toolkit AI</title>
-<meta name="description" content="三种可靠的方法，把 PDF（包括扫描件）中的每一张图片提取出来，使用隐私优先的工具。免费、无需注册，在你的浏览器中运行。" />
+<title>如何从 PDF 提取图片，保留照片、扫描页或图表 | PDF Toolkit AI</title>
+<meta name="description" content="在浏览器中提取 PDF 照片，选择 PNG 或 JPG 并打包下载。了解图片大小筛选、扫描件和矢量图表的区别，以及找不到图片时如何处理。" />
 <link rel="canonical" href="https://wezzik.com/zh/blog/extract-images-from-pdf.html" />
   <link rel="alternate" hreflang="zh" href="https://wezzik.com/zh/blog/extract-images-from-pdf.html" />
   <link rel="alternate" hreflang="en" href="https://wezzik.com/blog/extract-images-from-pdf.html" />
   <link rel="alternate" hreflang="x-default" href="https://wezzik.com/blog/extract-images-from-pdf.html" />
-<meta property="og:title" content="从 PDF 中提取每一张图片（3 种方法）" />
-<meta property="og:description" content="三种可靠的方法，把 PDF（包括扫描件）中的每一张图片提取出来。" />
+<meta property="og:title" content="如何从 PDF 提取图片，保留照片、扫描页或图表" />
+<meta property="og:description" content="在浏览器中提取 PDF 照片，选择 PNG 或 JPG 并打包下载。了解图片大小筛选、扫描件和矢量图表的区别，以及找不到图片时如何处理。" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://wezzik.com/zh/blog/extract-images-from-pdf.html" />
 <meta name="robots" content="index, follow" />
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
 <meta name="theme-color" content="#6366f1" />
-<link rel="preload" as="style" href="/css/style.css?v=12.40">
-<link rel="stylesheet" href="/css/style.css?v=12.40" />
+<link rel="preload" as="style" href="/css/style.css?v=12.41">
+<link rel="stylesheet" href="/css/style.css?v=12.41" />
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"Article",
-  "headline":"Extract every image from a PDF (3 ways)",
-  "description":"Three reliable ways to pull every image out of a PDF, including scanned documents.",
+  "headline":"如何从 PDF 提取图片，保留照片、扫描页或图表",
+  "description":"在浏览器中提取 PDF 照片，选择 PNG 或 JPG 并打包下载。了解图片大小筛选、扫描件和矢量图表的区别，以及找不到图片时如何处理。",
   "author":{"@type":"Organization","name":"PDF Toolkit AI"},
   "publisher":{"@type":"Organization","name":"PDF Toolkit AI","url":"https://wezzik.com/"},
   "datePublished":"2026-07-28",
-  "dateModified":"2026-07-28"
+  "dateModified":"2026-12-28"
 }
 </script>
   <script async src="/js/analytics.js?v=12.28"></script>
 <meta property="og:image" content="https://wezzik.com/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="从 PDF 中提取每一张图片（3 种方法）" />
-<meta name="twitter:description" content="三种可靠的方法，把 PDF（包括扫描件）中的每一张图片提取出来。" />
+<meta name="twitter:title" content="如何从 PDF 提取图片，保留照片、扫描页或图表" />
+<meta name="twitter:description" content="在浏览器中提取 PDF 照片，选择 PNG 或 JPG 并打包下载。了解图片大小筛选、扫描件和矢量图表的区别，以及找不到图片时如何处理。" />
 <meta name="twitter:image" content="https://wezzik.com/assets/og-image.png" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2353861479442421" crossorigin="anonymous"></script>
 </head>
@@ -72,8 +72,8 @@
       <span class="dot"></span>
       <span>📦 图片工作流</span>
     </div>
-    <h1>从 PDF 中提取每一张图片<br/><span class="grad">— 3 种可靠方法</span></h1>
-    <p>有人给你发了一份设计精美的 PDF 报告。你想把里面的图表用到自己的演示文稿里。你试着右键 → 图片另存为。什么都没发生。下面教你如何真正把它们取出来。</p>
+    <h1>如何从 PDF 提取图片，保留照片、扫描页或图表</h1>
+    <p>想单独保存照片，用 PDF Toolkit AI 提取嵌入的图片。想保留扫描页上的签名、图表的坐标和文字，先将整页转成图片。两种方式都在浏览器内处理文件。</p>
     <div class="hero-cta" style="justify-content:center;">
       <a href="/zh/tools/extract-images.html" class="btn btn-primary btn-lg">试试提取器 →</a>
       <a href="/zh/blog/" class="btn btn-ghost btn-lg">← 全部文章</a>
@@ -84,39 +84,15 @@
 <!-- ============================ Article ============================ -->
 <main class="container section" style="max-width:780px;">
   <article class="prose">
-    <p class="soft">📅 2026年7月28日 · 阅读约 5 分钟 · <a href="/zh/tools/extract-images.html">提取图片</a> 工具</p>
-
-    <h2>为什么右键没用</h2>
-    <p>PDF 把图片作为压缩对象流内部的 <strong>XObject</strong> 嵌入。浏览器并不会把它们作为独立的 DOM 元素暴露出来。右键给你的只有“另存为 PDF”（整个文件），而不是单独的图片。</p>
-
-    <h2>方法一：最快的方法（现代 PDF）</h2>
-    <p>打开我们的 <a href="/zh/tools/extract-images.html">图片提取器</a>，拖入你的 PDF，点击提取。它会遍历 PDF 的内部结构，把所有嵌入的图片都拉出来，并保留原始分辨率。你会得到一个包含 PNG/JPG/WebP 的 ZIP——取决于原 PDF 使用的格式。</p>
-    <p><strong>最适合：</strong>报告、演示文稿、宣传册，任何由 Word/Keynote/PowerPoint/InDesign 生成的 PDF。</p>
-
-    <h2>方法二：针对扫描版 PDF（没有嵌入图片）</h2>
-    <p>如果方法一返回“未找到图片”，那你的 PDF 是扫描件——每一页都只是一张大图。解决办法：使用我们的 <a href="/zh/tools/pdf-to-image.html">PDF 转图片</a> 工具，把每一页以 1.5 倍或 2 倍分辨率渲染成 PNG/JPG。之后你可以用任何图片编辑器裁剪其中的单个元素。</p>
-    <p><strong>最适合：</strong>扫描书籍、合同、收据。</p>
-
-    <h2>方法三：极客方法（Acrobat）</h2>
-    <p>Adobe Acrobat Pro → 文件 → 导出到 → 图像 → 选择“导出所有图像”。它能用，但要花 22.99 美元/月，而且需要上传到 Adobe 的云端（对敏感文档有隐私风险）。</p>
-
-    <h2>常见坑</h2>
-
-    <h3>“我导出了几百张小图”</h3>
-    <p>很多 PDF 把小图标、分隔线和装饰元素也作为独立图片包含进来。在我们的提取器中把最小尺寸筛选设为 <strong>200×200</strong>，就能跳过这些噪点。</p>
-
-    <h3>“导出的图片分辨率变低了”</h3>
-    <p>那是因为它们当初就是按这个分辨率嵌入的——PDF 经常会对图片进行激进压缩。试试用“PDF 转图片”方法以 2 倍或 3 倍缩放，得到整页更高分辨率的渲染结果。</p>
-
-    <h3>“我丢了原始文件名”</h3>
-    <p>我们的提取器按页码和顺序命名文件：<code>image_p003_001.png</code>。如果你需要原始文件名，它存储在 PDF 的元数据中——用我们的 <a href="/tools/remove-metadata.html">元数据查看器</a>（好吧，暂不支持——但你可以用 pdf-lib 提取）。</p>
-
-    <h2>隐私</h2>
-    <p>两种提取方法都在本地用 pdf.js 运行。你的 PDF 永远不会离开你的浏览器。如果你正在从一份机密客户演示文稿中提取图片，用我们就是安全的。</p>
-
-    <p style="margin-top:40px; text-align:center;">
-      <a class="btn btn-primary btn-lg" href="/zh/tools/extract-images.html">试试提取器 →</a>
-    </p>
+    <p>更新于 2026 年 12 月 28 日</p>
+    <h2>保存单独的商品照片</h2>
+    <p>打开<a href="/zh/tools/extract-images.html">图片提取工具</a>，选择文件，选 PNG 或 JPG，执行提取后下载压缩包。PNG 适合保留清晰边缘，JPG 适合照片。输出经过重新编码，原文件名、元数据和原始字节不保证保留。</p>
+    <h2>为什么没有提取到标志？</h2>
+    <p>默认宽和高都至少为 100 像素。例如 240 × 80 的标志会被过滤。取消尺寸限制再试。如果仍然缺图，可能是绘制的矢量图形或当前无法解码的图片。</p>
+    <h2>保存整张扫描件</h2>
+    <p>扫描仪可能把每一页存为一张大图。想保留整页布局时，请用<a href="/zh/tools/pdf-to-image.html">整页转图片工具</a>。想复制文字则用<a href="/zh/tools/ocr.html">文字识别</a>。</p>
+    <h2>保存带文字的图表</h2>
+    <p>先导出整页，再在图片编辑器中裁剪出图表，核对坐标轴、图例和单位。如果需要保留可选文字，可以直接<a href="/zh/tools/split.html">拆分出目标页</a>。</p>
   </article>
 </main>
 
