@@ -17,7 +17,7 @@
   const fields = { ranges: 'rangesField', everyN: 'everyNField', single: 'singleField' };
   let file;
   let worker;
-  let busy = false;
+  let busy = false, hint;
 
   function updateMode() {
     for (const [value, id] of Object.entries(fields)) {
@@ -49,6 +49,10 @@
 
   function setBusy(value) {
     busy = value;
+    clearTimeout(hint);
+    if(value)hint=setTimeout(()=>{
+      if(progress.querySelector('.pct').textContent==='0%')progress.querySelector('.txt').textContent=zh?'正在加载本地组件，可取消并重试':'Loading the local engine. You can cancel and retry.';
+    },2200);
     input.disabled = value;
     form.inert = value;
     run.disabled = value || !file;
@@ -65,7 +69,7 @@
 
   function prepareWorker() {
     if (worker) return;
-    const next = new Worker('/js/pdf-split/worker-v1.js?v=3');
+    const next = new Worker('/js/pdf-split/engine-4.js');
     worker = next;
     next.onerror = () => {
       if (worker !== next) return;
@@ -92,6 +96,9 @@
   }
 
   form.addEventListener('input',()=>{result.replaceChildren();result.classList.remove('active');progress.classList.remove('active')});
+  // 用户有选文件的意图时就预热，文件内容只在按下处理后交给本机计算。
+  function warm(){try{prepareWorker()}catch{}}
+  for(const type of ['pointerenter','focusin','dragenter'])dropzone.addEventListener(type,warm,{once:true});
   mode.addEventListener('change', updateMode);
   input.addEventListener('change', () => selectFile(input.files[0]));
   for (const type of ['dragenter', 'dragover', 'dragleave', 'drop']) {
