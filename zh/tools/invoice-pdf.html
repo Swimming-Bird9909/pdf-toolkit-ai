@@ -57,7 +57,7 @@
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "Any (Web Browser)",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free invoice generator. Create professional PDF invoices in 30 seconds. Fill in client info, line items, taxes — get a polished PDF.",
+  "description": "Free invoice generator. Make a change order or invoice with client details, itemized costs and taxes.",
   "url": "https://wezzik.com/zh/tools/invoice-pdf.html"
 }
 </script>
@@ -66,7 +66,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to use Invoice Generator",
-  "description": "Free invoice generator. Create professional PDF invoices in 30 seconds. Fill in client info, line items, taxes — get a polished PDF.",
+  "description": "Free invoice generator. Make a change order or invoice with client details, itemized costs and taxes.",
   "step": [
     { "@type": "HowToStep", "name": "Upload your PDF", "text": "Drop or select your file. Everything happens locally." },
     { "@type": "HowToStep", "name": "Configure options", "text": "Choose your preferred output settings." },
@@ -74,18 +74,44 @@
   ]
 }
 </script>
-<script type="application/ld+json">
-{
+<script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can I add my logo?", "acceptedAnswer": { "@type": "Answer", "text": "Logo upload is on the roadmap. For now, your business name is displayed prominently. You can add a logo after generation by opening the PDF in any editor." } },
-    { "@type": "Question", "name": "Can I save the invoice as a template?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — fill in the form, then use your browser's bookmark or copy the form values. We don't store your data on any server." } },
-    { "@type": "Question", "name": "What currencies are supported?", "acceptedAnswer": { "@type": "Answer", "text": "USD, EUR, GBP, CNY, JPY by default. You can manually edit the currency field if you need a different one." } },
-    { "@type": "Question", "name": "Is the PDF suitable for printing?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — generated on A4 size with proper margins, professional typography, and color-coded totals. Print-ready." } }
+    {
+      "@type": "Question",
+      "name": "可以添加我的 Logo 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "暂不支持上传标志，会在文件上显示企业名称。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以把发票保存为模板吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不支持保存草稿。请保留当前标签页，关闭前下载文件。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些货币？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "默认支持 USD、EUR、GBP、CNY、JPY。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "生成的是 PDF 适合打印吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "适合 — 按 A4 尺寸生成，带有合适的页边距、专业的排版和带颜色标注的合计，可直接打印。"
+      }
+    }
   ]
-}
-</script>
+}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -110,6 +136,7 @@
 <meta name="twitter:image" content="https://wezzik.com/assets/og-image.png" />
 <meta name="twitter:title" content="免费 PDF 发票生成器 — 30 秒出票无水印 | PDF Toolkit AI" />
 <meta name="twitter:description" content="快速创建专业的 PDF 发票。填写客户信息、明细行、税费和合计，即可下载整洁的 PDF。浏览器内运行。无需注册、无水印。" />
+<link rel="stylesheet" href="/css/change-order.css" />
 </head>
 <body>
 
@@ -152,16 +179,21 @@
 
 <main class="container">
   <div class="workspace">
+    <section class="approval-help" id="approval" style="scroll-margin-top:100px">
+      <h2>客户要求额外修改，怎么确认费用？</h2>
+      <p>填入服务内容、工时和单价，在备注中写明交付时间。比如追加两小时、每小时 45 美元，税前共 90 美元。可先下载英文确认单，保留此页，客户同意后再开票。请用英文填写，关闭页面后不保留草稿。</p>
+      <a href="https://pricing.wezzik.app/" target="_blank" rel="noopener noreferrer">先估算时薪</a>
+    </section>
     <form id="invoiceForm" style="display:grid;gap:24px;">
 
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">📋 发票信息</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">发票编号</label><input type="text" name="invoiceNo" placeholder="INV-001" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">日期</label><input type="date" name="date" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">到期日</label><input type="date" name="dueDate" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">货币</label>
-            <select name="currency" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <div><label for="bill-invoiceNo" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">单据编号</label><input type="text" name="invoiceNo" id="bill-invoiceNo" placeholder="INV-001" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-date" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">日期</label><input type="date" name="date" id="bill-date" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-dueDate" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">到期日</label><input type="date" name="dueDate" id="bill-dueDate" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-currency" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">货币</label>
+            <select id="bill-currency" name="currency" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
               <option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option><option>CNY (¥)</option><option>JPY (¥)</option>
             </select>
           </div>
@@ -171,19 +203,19 @@
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">🏢 你的企业（开票方）</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">企业名称</label><input type="text" name="fromName" placeholder="你的企业名称" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">邮箱</label><input type="email" name="fromEmail" placeholder="you@business.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-fromName" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">企业名称</label><input type="text" name="fromName" id="bill-fromName" placeholder="你的企业名称" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-fromEmail" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">邮箱</label><input type="email" name="fromEmail" id="bill-fromEmail" placeholder="you@business.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
         </div>
-        <div style="margin-top:14px;"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">地址</label><textarea name="fromAddress" rows="2" placeholder="123 Main St, City, Country" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
+        <div style="margin-top:14px;"><label for="bill-fromAddress" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">地址</label><textarea name="fromAddress" id="bill-fromAddress" rows="2" placeholder="123 Main St, City, Country" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
       </fieldset>
 
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">👤 收款方（客户）</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">客户名称</label><input type="text" name="toName" placeholder="客户名称或公司" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">客户邮箱</label><input type="email" name="toEmail" placeholder="client@example.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-toName" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">客户名称</label><input type="text" name="toName" id="bill-toName" placeholder="客户名称或公司" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-toEmail" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">客户邮箱</label><input type="email" name="toEmail" id="bill-toEmail" placeholder="client@example.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
         </div>
-        <div style="margin-top:14px;"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">客户地址</label><textarea name="toAddress" rows="2" placeholder="客户地址" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
+        <div style="margin-top:14px;"><label for="bill-toAddress" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">客户地址</label><textarea name="toAddress" id="bill-toAddress" rows="2" placeholder="客户地址" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
       </fieldset>
 
       <fieldset style="border:none;padding:0;">
@@ -206,10 +238,10 @@
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">🧮 税费与附加项</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">税率（%）</label><input type="number" name="taxRate" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">折扣（固定金额）</label><input type="number" name="discount" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-taxRate" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">税率（%）</label><input type="number" name="taxRate" id="bill-taxRate" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-discount" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">折扣（固定金额）</label><input type="number" name="discount" id="bill-discount" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
         </div>
-        <div style="margin-top:14px;"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">备注 / 付款条款</label><textarea name="notes" rows="3" placeholder="请于 30 天内付款。银行信息：……" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
+        <div style="margin-top:14px;"><label for="bill-notes" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">备注 / 付款条款</label><textarea name="notes" id="bill-notes" rows="3" placeholder="请于 30 天内付款。银行信息：……" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
       </fieldset>
 
       <div id="totalsBox" style="background:var(--bg-soft);padding:18px;border-radius:12px;">
@@ -221,11 +253,12 @@
 
       <div class="actions">
         <button type="submit" id="btnGenerate" class="btn btn-primary btn-lg">生成发票 PDF</button>
+        <button type="submit" id="btnApproval" class="btn btn-ghost btn-lg">生成追加费用确认单</button>
         <button type="button" id="btnReset" class="btn btn-ghost btn-lg">重置</button>
       </div>
     </form>
 
-    <div class="result" id="result"></div>
+    <div class="result" id="result" role="status" tabindex="-1"></div>
   </div>
 
   <section class="prose">
@@ -248,9 +281,9 @@
 
     <h2>常见问题</h2>
     <div class="faq">
-      <details><summary>可以添加我的 Logo 吗？</summary><p>Logo 上传已在路线图中。目前你的企业名称会醒目显示。生成后你可以用任意编辑器打开 PDF 添加 Logo。</p></details>
-      <details><summary>可以把发票保存为模板吗？</summary><p>可以 — 填写表单后，使用浏览器的书签功能，或复制表单值即可。我们不在任何服务器上存储你的数据。</p></details>
-      <details><summary>支持哪些货币？</summary><p>默认支持 USD、EUR、GBP、CNY、JPY。如需其他货币，可手动编辑货币字段。</p></details>
+      <details><summary>可以添加我的 Logo 吗？</summary><p>暂不支持上传标志，会在文件上显示企业名称。</p></details>
+      <details><summary>可以把发票保存为模板吗？</summary><p>不支持保存草稿。请保留当前标签页，关闭前下载文件。</p></details>
+      <details><summary>支持哪些货币？</summary><p>默认支持 USD、EUR、GBP、CNY、JPY。</p></details>
       <details><summary>生成的是 PDF 适合打印吗？</summary><p>适合 — 按 A4 尺寸生成，带有合适的页边距、专业的排版和带颜色标注的合计，可直接打印。</p></details>
     </div>
   </section>
@@ -327,7 +360,8 @@
 </footer>
 
 <script defer src="/js/main.js?v=12.32"></script>
-<script defer src="/js/tools/invoice-pdf.js"></script>
+<script defer src="/js/pdf-merge/pdf-lib-1.17.1.min.js"></script>
+<script defer src="/js/tools/invoice-pdf.js?v=2"></script>
 <script defer src="/js/feedback.js"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>

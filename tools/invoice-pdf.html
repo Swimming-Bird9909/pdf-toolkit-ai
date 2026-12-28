@@ -6,14 +6,14 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://vc.wezzik.com" crossorigin>
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-<title>Free Invoice Generator — Make a PDF Invoice in 30s | PDF Toolkit AI</title>
-<meta name="description" content="Create professional PDF invoices fast. Add client details, line items, tax and totals, then download a clean PDF. Runs in your browser. No signup, no watermark." />
+<title>Free PDF Invoice & Change Order Generator | PDF Toolkit AI</title>
+<meta name="description" content="Quote extra work, download a change order for approval, then create a PDF invoice using the same details. Free, no signup, files stay in your browser." />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://wezzik.com/tools/invoice-pdf.html" />
   <link rel="alternate" hreflang="en" href="https://wezzik.com/tools/invoice-pdf.html" />
   <link rel="alternate" hreflang="x-default" href="https://wezzik.com/tools/invoice-pdf.html" />
-<meta property="og:title" content="Free Invoice Generator — Make a PDF Invoice in 30s | PDF Toolkit AI" />
-<meta property="og:description" content="Create professional PDF invoices fast. Add client details, line items, tax and totals, then download a clean PDF. Runs in your browser. No signup, no watermark." />
+<meta property="og:title" content="Free PDF Invoice & Change Order Generator | PDF Toolkit AI" />
+<meta property="og:description" content="Quote extra work, download a change order for approval, then create a PDF invoice using the same details. Free, no signup, files stay in your browser." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://wezzik.com/tools/invoice-pdf.html" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -56,7 +56,7 @@
   "applicationCategory": "ProductivityApplication",
   "operatingSystem": "Any (Web Browser)",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Free invoice generator. Create professional PDF invoices in 30 seconds. Fill in client info, line items, taxes — get a polished PDF.",
+  "description": "Free invoice generator. Make a change order or invoice with client details, itemized costs and taxes.",
   "url": "https://wezzik.com/tools/invoice-pdf.html"
 }
 </script>
@@ -65,7 +65,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "How to use Invoice Generator",
-  "description": "Free invoice generator. Create professional PDF invoices in 30 seconds. Fill in client info, line items, taxes — get a polished PDF.",
+  "description": "Free invoice generator. Make a change order or invoice with client details, itemized costs and taxes.",
   "step": [
     { "@type": "HowToStep", "name": "Upload your PDF", "text": "Drop or select your file. Everything happens locally." },
     { "@type": "HowToStep", "name": "Configure options", "text": "Choose your preferred output settings." },
@@ -78,9 +78,9 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Can I add my logo?", "acceptedAnswer": { "@type": "Answer", "text": "Logo upload is on the roadmap. For now, your business name is displayed prominently. You can add a logo after generation by opening the PDF in any editor." } },
-    { "@type": "Question", "name": "Can I save the invoice as a template?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — fill in the form, then use your browser's bookmark or copy the form values. We don't store your data on any server." } },
-    { "@type": "Question", "name": "What currencies are supported?", "acceptedAnswer": { "@type": "Answer", "text": "USD, EUR, GBP, CNY, JPY by default. You can manually edit the currency field if you need a different one." } },
+    { "@type": "Question", "name": "Can I add my logo?", "acceptedAnswer": { "@type": "Answer", "text": "The form displays your business name and does not accept logos." } },
+    { "@type": "Question", "name": "Can I save the invoice as a template?", "acceptedAnswer": { "@type": "Answer", "text": "No. This tab retains the form while open. Download the file before closing it. Bookmarks do not save the details." } },
+    { "@type": "Question", "name": "What currencies are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Choose USD, EUR, GBP, CNY or JPY." } },
     { "@type": "Question", "name": "Is the PDF suitable for printing?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — generated on A4 size with proper margins, professional typography, and color-coded totals. Print-ready." } }
   ]
 }
@@ -107,8 +107,9 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:site_name" content="PDF Toolkit AI" />
 <meta name="twitter:image" content="https://wezzik.com/assets/og-image.png" />
-<meta name="twitter:title" content="Free Invoice Generator — Make a PDF Invoice in 30s | PDF Toolkit AI" />
-<meta name="twitter:description" content="Create professional PDF invoices fast. Add client details, line items, tax and totals, then download a clean PDF. Runs in your browser. No signup, no watermark." />
+<meta name="twitter:title" content="Free PDF Invoice & Change Order Generator | PDF Toolkit AI" />
+<meta name="twitter:description" content="Quote extra work, download a change order for approval, then create a PDF invoice using the same details. Free, no signup, files stay in your browser." />
+<link rel="stylesheet" href="../css/change-order.css" />
 </head>
 <body>
 
@@ -145,22 +146,27 @@
   <div class="container">
     <div class="hero-badges"><span class="dot"></span><span>100% private — files stay in your browser</span></div>
     <h1>Build a PDF invoice</h1>
-    <p>Create professional invoices in 30 seconds. Fill in client info, line items, and taxes — download a polished PDF ready to send.</p>
+    <p>Enter your details once. Download an invoice now or get extra work approved first.</p>
   </div>
 </header>
 
 <main class="container">
   <div class="workspace">
+    <section class="approval-help" id="approval" style="scroll-margin-top:100px">
+      <h2>Client asking for another revision?</h2>
+      <p>List the extra work and delivery date in the notes. For two hours at $45, enter 2 and 45. Choose “Create change order” for a $90 approval request before tax. Keep this tab open and generate the invoice after approval. Closing it clears the form.</p>
+      <a href="https://pricing.wezzik.app/" target="_blank" rel="noopener noreferrer">Estimate your rate (Chinese)</a>
+    </section>
     <form id="invoiceForm" style="display:grid;gap:24px;">
 
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">📋 Invoice details</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Invoice number</label><input type="text" name="invoiceNo" placeholder="INV-001" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Date</label><input type="date" name="date" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Due date</label><input type="date" name="dueDate" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Currency</label>
-            <select name="currency" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <div><label for="bill-invoiceNo" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Reference number</label><input type="text" name="invoiceNo" id="bill-invoiceNo" placeholder="INV-001" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-date" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Date</label><input type="date" name="date" id="bill-date" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-dueDate" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Invoice due date (invoice only)</label><input type="date" name="dueDate" id="bill-dueDate" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-currency" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Currency</label>
+            <select id="bill-currency" name="currency" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
               <option>USD ($)</option><option>EUR (€)</option><option>GBP (£)</option><option>CNY (¥)</option><option>JPY (¥)</option>
             </select>
           </div>
@@ -170,19 +176,19 @@
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">🏢 Your business (from)</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Business name</label><input type="text" name="fromName" placeholder="Your business name" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Email</label><input type="email" name="fromEmail" placeholder="you@business.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-fromName" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Business name</label><input type="text" name="fromName" id="bill-fromName" placeholder="Your business name" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-fromEmail" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Email</label><input type="email" name="fromEmail" id="bill-fromEmail" placeholder="you@business.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
         </div>
-        <div style="margin-top:14px;"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Address</label><textarea name="fromAddress" rows="2" placeholder="123 Main St, City, Country" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
+        <div style="margin-top:14px;"><label for="bill-fromAddress" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Address</label><textarea name="fromAddress" id="bill-fromAddress" rows="2" placeholder="123 Main St, City, Country" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
       </fieldset>
 
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">👤 Bill to (client)</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Client name</label><input type="text" name="toName" placeholder="Client name or company" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Client email</label><input type="email" name="toEmail" placeholder="client@example.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-toName" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Client name</label><input type="text" name="toName" id="bill-toName" placeholder="Client name or company" required style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-toEmail" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Client email</label><input type="email" name="toEmail" id="bill-toEmail" placeholder="client@example.com" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
         </div>
-        <div style="margin-top:14px;"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Client address</label><textarea name="toAddress" rows="2" placeholder="Client address" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
+        <div style="margin-top:14px;"><label for="bill-toAddress" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Client address</label><textarea name="toAddress" id="bill-toAddress" rows="2" placeholder="Client address" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
       </fieldset>
 
       <fieldset style="border:none;padding:0;">
@@ -205,10 +211,10 @@
       <fieldset style="border:none;padding:0;">
         <legend style="font-size:18px;font-weight:700;margin-bottom:14px;">🧮 Tax & extras</legend>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Tax rate (%)</label><input type="number" name="taxRate" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
-          <div><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Discount (fixed amount)</label><input type="number" name="discount" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-taxRate" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Tax rate (%)</label><input type="number" name="taxRate" id="bill-taxRate" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
+          <div><label for="bill-discount" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Discount (fixed amount)</label><input type="number" name="discount" id="bill-discount" min="0" step="0.01" value="0" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);" /></div>
         </div>
-        <div style="margin-top:14px;"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Notes / payment terms</label><textarea name="notes" rows="3" placeholder="Payment due within 30 days. Bank details: ..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
+        <div style="margin-top:14px;"><label for="bill-notes" style="display:block;font-size:13px;font-weight:600;margin-bottom:6px;">Scope, delivery date or payment terms</label><textarea name="notes" id="bill-notes" rows="3" placeholder="Payment due within 30 days. Bank details: ..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);"></textarea></div>
       </fieldset>
 
       <div id="totalsBox" style="background:var(--bg-soft);padding:18px;border-radius:12px;">
@@ -220,16 +226,17 @@
 
       <div class="actions">
         <button type="submit" id="btnGenerate" class="btn btn-primary btn-lg">Generate Invoice PDF</button>
+        <button type="submit" id="btnApproval" class="btn btn-ghost btn-lg">Create change order</button>
         <button type="button" id="btnReset" class="btn btn-ghost btn-lg">Reset</button>
       </div>
     </form>
 
-    <div class="result" id="result"></div>
+    <div class="result" id="result" role="status" tabindex="-1"></div>
   </div>
 
   <section class="prose">
     <h2>About this tool</h2>
-  <p>Create a professional PDF invoice in 30 seconds. Fill in your business details, client info, line items, and tax — get a clean, print-ready PDF.</p>
+  <p>Make an invoice or request approval for extra work. Fill in your business details, client info, line items, and tax — get a clean, print-ready PDF.</p>
   <h3>Features</h3>
   <ul>
     <li>Multi-currency support (USD, EUR, GBP, CNY, JPY)</li>
@@ -247,9 +254,9 @@
 
     <h2>Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>Can I add my logo?</summary><p>Logo upload is on the roadmap. For now, your business name is displayed prominently. You can add a logo after generation by opening the PDF in any editor.</p></details>
-      <details><summary>Can I save the invoice as a template?</summary><p>Yes — fill in the form, then use your browser's bookmark or copy the form values. We don't store your data on any server.</p></details>
-      <details><summary>What currencies are supported?</summary><p>USD, EUR, GBP, CNY, JPY by default. You can manually edit the currency field if you need a different one.</p></details>
+      <details><summary>Can I add my logo?</summary><p>The form displays your business name and does not accept logos.</p></details>
+      <details><summary>Can I save the invoice as a template?</summary><p>No. This tab retains the form while open. Download the file before closing it. Bookmarks do not save the details.</p></details>
+      <details><summary>What currencies are supported?</summary><p>Choose USD, EUR, GBP, CNY or JPY.</p></details>
       <details><summary>Is the PDF suitable for printing?</summary><p>Yes — generated on A4 size with proper margins, professional typography, and color-coded totals. Print-ready.</p></details>
     </div>
   </section>
@@ -326,7 +333,8 @@
 </footer>
 
 <script defer src="../js/main.js?v=12.32"></script>
-<script defer src="../js/tools/invoice-pdf.js"></script>
+<script defer src="../js/pdf-merge/pdf-lib-1.17.1.min.js"></script>
+<script defer src="../js/tools/invoice-pdf.js?v=2"></script>
 <script defer src="/js/feedback.js"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>

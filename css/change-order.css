@@ -1,0 +1,31 @@
+#invoiceForm, #invoiceForm fieldset, #invoiceForm div {min-width:0}
+#invoiceForm :is(input,select,textarea,button), .approval-help a, #result :is(a,button) {min-height:44px;font-size:1rem}
+#invoiceForm label {font-size:.91rem!important}
+#invoiceForm .btn-row-del {width:44px}
+.approval-help {border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--bg-soft);margin-bottom:22px;line-height:1.6}
+.approval-help h2 {font-size:1.28rem;margin:0 0 6px}
+.approval-help a,#result a {display:inline-flex;align-items:center;text-decoration:underline;color:inherit}
+#invoiceForm :focus-visible, .approval-help :focus-visible,#result :focus-visible {outline:3px solid var(--text);outline-offset:2px}
+#invoiceForm .btn-primary,#result .btn-primary {background:#4932b5;color:white}
+#invoiceForm .actions {flex-wrap:wrap}
+#result {scroll-margin-top:100px}
+#result p {margin-top:10px}
+@media(max-width:680px){
+  #invoiceForm fieldset>div[style*="grid-template-columns"] {grid-template-columns:1fr!important}
+  #itemsTable thead {position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
+  #itemsTable, #itemsTable tbody {display:block}
+  #itemsTable tr {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 44px;gap:8px;align-items:end;padding:12px 0;border-bottom:1px solid var(--border)}
+  #itemsTable td {display:block;min-width:0;font-size:.91rem}
+  #itemsTable td:first-child {grid-column:1/-1}
+  #itemsTable td:nth-child(2)::before {content:"Qty"}
+  #itemsTable td:nth-child(3)::before {content:"Unit price"}
+  #itemsTable td:nth-child(4) {grid-column:1/-1;overflow-wrap:anywhere}
+  #itemsTable td:nth-child(4)::before {content:"Amount  "}
+  #itemsTable td:last-child {grid-row:2;grid-column:3}
+  #invoiceForm .actions button {width:100%;white-space:normal}
+}
+@media(max-width:680px){
+  :lang(zh) #itemsTable td:nth-child(2)::before {content:"数量"}
+  :lang(zh) #itemsTable td:nth-child(3)::before {content:"单价"}
+  :lang(zh) #itemsTable td:nth-child(4)::before {content:"金额  "}
+}
