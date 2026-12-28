@@ -103,13 +103,13 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:site_name" content="PDF Toolkit AI" />
 <meta name="twitter:image" content="https://wezzik.com/assets/og-image.png" />
-<script defer src="/js/tools/split.js?v=2"></script>
+<script defer src="/js/tools/split.js?v=3"></script>
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://wezzik.com/tools/split.html" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Split PDF Online – Separate Pages or Extract a Range | Wezzik" />
 <meta name="twitter:description" content="Split a PDF into separate files by page range, extract a single page, or make one PDF per page. Download the parts from your browser without uploading the source file." />
-</head>
+<style>#options input,#options select,.actions button,#dlBtn{min-height:44px;font-size:16px}#dz:focus-within,#options :focus-visible,.actions :focus-visible{outline:3px solid #6366f1;outline-offset:3px}#fileList{overflow-wrap:anywhere}</style></head>
 <body>
 
 <nav class="navbar">
@@ -154,7 +154,7 @@
     <div class="dropzone" id="dz">
       <span class="icon">📄</span>
       <h3>Drop your PDF here</h3>
-      <p>or click to browse · max 50MB (free) / 500MB (pro)</p>
+      <p>Choose one file. Local processing depends on available device memory.</p>
       <input type="file" accept="application/pdf,.pdf" aria-label="Choose a PDF" />
     </div>
 
@@ -172,7 +172,7 @@
       </div>
       <div class="field" id="rangesField">
         <label for="ranges">Page ranges</label>
-        <input type="text" id="ranges" placeholder="1-3, 5, 7-9" value="1-3" />
+        <input type="text" id="ranges" placeholder="1-3, 5, 7-9" value="1" /><small>Enter 1-3, 5 for two PDFs in one ZIP. Out-of-range pages stop the export so you can correct them.</small>
       </div>
       <div class="field" id="everyNField" style="display:none;">
         <label for="everyN">Pages per file</label>
@@ -199,7 +199,7 @@
       <div class="progress"><div class="progress-bar"></div></div>
     </div>
 
-    <div class="result" id="result"></div>
+    <div class="result" id="result" role="status"></div>
   </div>
 
   <section class="prose">
@@ -220,7 +220,7 @@
       <ol>
         <li>Open <strong>Split PDF</strong> and drop your PDF into the box (or click to browse).</li>
         <li>Pick a mode: <em>by page ranges</em> (e.g. <code>1-3, 5-12</code>), <em>every N pages</em>, or <em>extract single pages</em> (e.g. <code>3, 7, 15</code>).</li>
-        <li>Press <strong>Process</strong> — the split runs instantly in your browser.</li>
+        <li>Press <strong>Process</strong> — your browser prepares a ZIP on this device.</li>
         <li>Download the new PDFs as a ZIP, or save them one by one.</li>
       </ol>
       <h3>When should you split a PDF?</h3>

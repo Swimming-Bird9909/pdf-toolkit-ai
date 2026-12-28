@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  const zh=document.documentElement.lang.startsWith('zh');
   const byId = id => document.getElementById(id);
   const dropzone = byId('dz');
   const input = dropzone.querySelector('input[type="file"]');
@@ -51,24 +52,24 @@
     input.disabled = value;
     form.inert = value;
     run.disabled = value || !file;
-    run.textContent = value ? 'Splitting…' : runLabel;
-    reset.textContent = value ? 'Cancel' : resetLabel;
+    run.textContent = value ? (zh?'正在拆分…':'Splitting…') : runLabel;
+    reset.textContent = value ? (zh?'取消':'Cancel') : resetLabel;
   }
 
   function fail(message) {
     stopWorker();
     progress.classList.remove('active');
-    showResult('Split failed', message);
+    showResult((zh?'拆分失败':'Split failed'), message);
     setBusy(false);
   }
 
   function prepareWorker() {
     if (worker) return;
-    const next = new Worker('/js/pdf-split/worker-v1.js');
+    const next = new Worker('/js/pdf-split/worker-v1.js?v=3');
     worker = next;
     next.onerror = () => {
       if (worker !== next) return;
-      if (busy) fail('The split engine could not start. Please try again.');
+      if (busy) fail((zh?'拆分组件未能启动，请重试。':'The split engine could not start. Please try again.'));
       else stopWorker();
     };
   }
@@ -80,16 +81,17 @@
     progress.classList.remove('active');
     if (!/\.pdf$/i.test(next.name) && next.type !== 'application/pdf') {
       file = undefined;
-      list.textContent = 'Please choose a PDF file.';
+      list.textContent = (zh?'请选择一份 PDF 文件。':'Please choose a PDF file.');
       setBusy(false);
       return;
     }
     file = next;
-    list.textContent = `Selected: ${file.name}`;
+    list.textContent = `${zh?'已选择':'Selected'} · ${file.name}`;
     setBusy(false);
     try { prepareWorker(); } catch (_) { /* 点击拆分时反馈启动失败 */ }
   }
 
+  form.addEventListener('input',()=>{result.replaceChildren();result.classList.remove('active');progress.classList.remove('active')});
   mode.addEventListener('change', updateMode);
   input.addEventListener('change', () => selectFile(input.files[0]));
   for (const type of ['dragenter', 'dragover', 'dragleave', 'drop']) {
@@ -121,16 +123,16 @@
   run.addEventListener('click', () => {
     if (!file || busy) return;
     const settings = {
-      mode: mode.value,
+      zh,mode: mode.value,
       ranges: byId('ranges').value,
       everyN: byId('everyN').value,
       singlePage: byId('singlePage').value,
-      prefix: byId('outName').value || 'split'
+      prefix: byId('outName').value.replace(/[\\/:*?"<>|]/g,'_').trim().slice(0,100) || 'split'
     };
     setBusy(true);
     result.classList.remove('active');
     result.replaceChildren();
-    renderProgress(0, 'Starting split…');
+    renderProgress(0, (zh?'开始拆分…':'Starting split…'));
     try {
       prepareWorker();
       const activeWorker = worker;
@@ -144,13 +146,13 @@
           renderProgress(data.progress, data.label);
           return;
         }
-        renderProgress(100, 'Done');
-        showResult('Split complete', `${data.count} file(s) created from ${data.total} pages`);
+        renderProgress(100, (zh?'已完成':'Done'));
+        showResult((zh?'拆分完成':'Split complete'), zh?`原文件共 ${data.total} 页，已生成 ${data.count} 份文档`:`${data.count} file(s) created from ${data.total} pages`);
         const download = document.createElement('button');
         download.type = 'button';
         download.id = 'dlBtn';
         download.className = 'btn btn-primary';
-        download.textContent = '⬇ Download all (ZIP)';
+        download.textContent = (zh?'下载压缩包':'⬇ Download all (ZIP)');
         download.addEventListener('click', () => {
           const href = URL.createObjectURL(new Blob([data.bytes], { type: 'application/zip' }));
           const link = document.createElement('a');
