@@ -21,10 +21,18 @@
 
     var btn = document.createElement('button');
     btn.className = 'feedback-trigger';
+    btn.setAttribute('aria-label', document.documentElement.lang.startsWith('zh') ? '提交反馈' : 'Send feedback');
     btn.type = 'button';
     btn.innerHTML = ICON_SPEECH + '<span>Share Your Voice</span>';
     btn.addEventListener('click', openModal);
-    navCta.insertBefore(btn, navCta.firstChild);
+    const menu = document.querySelector('.nav-inner .nav-links');
+    const compact = matchMedia('(max-width: 580px)');
+    function placeFeedback() {
+      if (menu && compact.matches) menu.appendChild(btn);
+      else navCta.insertBefore(btn, navCta.firstChild);
+    }
+    placeFeedback();
+    compact.addEventListener('change', placeFeedback);
   }
 
   /* ---------- Inject modal ---------- */

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preload" href="/js/tools/split.js?v=4" as="script">
+    <link rel="preload" href="/js/tools/split.js?v=13" as="script">
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 <title>免费拆分 PDF｜按页拆开或提取指定页 - Wezzik</title>
 <meta name="description" content="免费将 PDF 按页拆成多个文件、提取指定的页码范围，或每隔固定页数拆分。直接在浏览器处理并下载，原文件无需上传。" />
@@ -16,8 +16,8 @@
   <link rel="alternate" hreflang="en" href="https://wezzik.com/tools/split.html" />
   <link rel="alternate" hreflang="x-default" href="https://wezzik.com/tools/split.html" />
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-<link rel="preload" as="style" href="/css/style.css?v=12.41">
-<link rel="stylesheet" href="/css/style.css?v=12.41" />
+<link rel="preload" as="style" href="/css/style.css?v=13">
+<link rel="stylesheet" href="/css/style.css?v=13" />
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -111,7 +111,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="免费拆分 PDF｜按页拆开或提取指定页 - Wezzik" />
 <meta name="twitter:description" content="免费将 PDF 按页拆成多个文件、提取指定的页码范围，或每隔固定页数拆分。直接在浏览器处理并下载，原文件无需上传。" />
-<script defer src="/js/tools/split.js?v=4"></script><style>#options input,#options select,.actions button,#dlBtn{min-height:44px;font-size:16px}#dz:focus-within,#options :focus-visible,.actions :focus-visible{outline:3px solid #6366f1;outline-offset:3px}#fileList{overflow-wrap:anywhere}</style></head>
+<script defer src="/js/tools/split.js?v=13"></script><style>#options input,#options select,.actions button,#dlBtn{min-height:44px;font-size:16px}#dz:focus-within,#options :focus-visible,.actions :focus-visible{outline:3px solid #6366f1;outline-offset:3px}#fileList{overflow-wrap:anywhere}</style></head>
 <body>
 
 <nav class="navbar">
@@ -154,10 +154,8 @@
 <main class="container">
   <div class="workspace">
     <div class="dropzone" id="dz">
-      <span class="icon">📄</span>
-      <h3>将 PDF 拖到此处</h3>
-      <p>点击选择一份文档，在本机拆分。较大文件受设备内存限制。</p>
-      <input type="file" accept="application/pdf,.pdf" aria-label="选择一份文档" />
+      <span class="pick-icon"></span><h3>选择要拆分的文件</h3><p>选择一份文件，也可以拖到这里。</p>
+      <input type="file" aria-label="选择要拆分的文件" accept="application/pdf,.pdf" />
     </div>
 
     <div class="file-list" id="fileList" role="status"></div>
@@ -192,7 +190,7 @@
     </div>
 
     <div class="actions">
-      <button id="btnRun" class="btn btn-primary btn-lg" disabled>处理</button>
+      <button id="btnRun" class="btn btn-primary btn-lg" disabled>拆分文件</button>
       <button id="btnReset" class="btn btn-ghost btn-lg">重置</button>
     </div>
 
@@ -213,7 +211,7 @@
     <ul>
       <li>使用 Chrome、Edge 或 Safari 以获得最佳性能。</li>
       <li>对于超大文件（100 页以上），关闭其他标签页以释放内存。</li>
-      <li>需要批量处理？升级到专业版 — 不限文件数量，单个最大 500MB。</li>
+
     </ul>
   </section>
 
@@ -338,9 +336,9 @@
     </div>
 </footer>
 
-<script defer src="/js/main.js?v=12.32"></script>
+<script defer src="/js/main.js?v=13"></script>
 
-  <script defer src="/js/feedback.js"></script>
+  <script defer src="/js/feedback.js?v=13"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>
 </html>

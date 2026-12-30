@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="en" href="https://wezzik.com/tools/ai-summary.html" />
   <link rel="alternate" hreflang="x-default" href="https://wezzik.com/tools/ai-summary.html" />
 <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
-<link rel="preload" as="style" href="../css/style.css?v=12.41">
-<link rel="stylesheet" href="../css/style.css?v=12.41" />
+<link rel="preload" as="style" href="../css/style.css?v=13">
+<link rel="stylesheet" href="../css/style.css?v=13" />
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -69,7 +69,7 @@
       "name": "Does AI Summary send my PDF to a server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Text extraction (pdf.js) and the ranking algorithm (TF-IDF + MMR) both run in your browser. There are zero API calls to OpenAI or Google."
+        "text": "Summaries run locally by default. If you enter your OpenAI key, document excerpts and a draft summary are sent to OpenAI for refinement. Leave this field blank for sensitive files."
       }
     },
     {
@@ -144,7 +144,7 @@
 
 <header class="tool-hero">
   <div class="container">
-    <div class="hero-badges"><span class="dot"></span><span>100% private — files stay in your browser</span></div>
+    <div class="hero-badges"><span class="dot"></span><span>Local by default · Optional online refinement</span></div>
     <h1>Summarize a PDF with AI</h1>
     <p>Drop a PDF, get a concise summary in seconds. Perfect for contracts, papers, reports.</p>
   </div>
@@ -155,8 +155,8 @@
     <div class="dropzone" id="dz">
       <span class="icon">📄</span>
       <h3>Drop your PDF here</h3>
-      <p>or click to browse · max 50MB (free) / 500MB (pro)</p>
-      <input type="file" accept="application/pdf,.pdf" multiple />
+      <p>Click to browse. For large files, use a desktop browser.</p>
+      <input type="file" aria-label="Choose a file" accept="application/pdf,.pdf" />
     </div>
 
     <div class="options-panel" id="options">
@@ -182,12 +182,12 @@
     <h2>About this tool</h2>
     <p>Get a concise AI summary of any PDF. Perfect for contracts, research papers, and reports. Free, private, runs on-device.</p>
     <h3>Privacy</h3>
-    <p>Everything runs in your browser using pdf-lib and pdf.js. Your file never touches a server. Open DevTools → Network and you'll see zero traffic from this page.</p>
+    <p>Summaries run locally by default. If you enter your OpenAI key, document excerpts and a draft summary are sent to OpenAI for refinement. Leave this field blank for sensitive files.</p>
     <h3>Tips</h3>
     <ul>
       <li>Use Chrome, Edge, or Safari for the best performance.</li>
       <li>For very large files (100+ pages), close other tabs to free RAM.</li>
-      <li>Need batch processing? Upgrade to Pro — unlimited files, up to 500MB each.</li>
+
     </ul>
   </section>
 </main>
@@ -211,7 +211,7 @@
       <div class="faq">
         <details>
           <summary>Does AI Summary send my PDF to a server?</summary>
-          <p>No. Text extraction (pdf.js) and the ranking algorithm (TF-IDF + MMR) both run in your browser. There are zero API calls to OpenAI or Google.</p>
+          <p>Summaries run locally by default. If you enter your OpenAI key, document excerpts and a draft summary are sent to OpenAI for refinement. Leave this field blank for sensitive files.</p>
         </details>
         <details>
           <summary>How accurate is the summary?</summary>
@@ -286,9 +286,9 @@
     </div>
 </footer>
 
-<script defer src="../js/main.js?v=12.32"></script>
-<script defer src="../js/tools/ai-summary.js"></script>
-  <script defer src="/js/feedback.js"></script>
+<script defer src="../js/main.js?v=13"></script>
+<script defer src="../js/tools/ai-summary.js?v=13"></script>
+  <script defer src="/js/feedback.js?v=13"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>
 </html>

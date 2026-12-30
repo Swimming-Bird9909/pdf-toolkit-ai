@@ -4,12 +4,17 @@
              cache-first for static assets (css/js/icons).
    Bump CACHE name when you change cached asset URLs/versions.
    ========================================================================== */
-const CACHE = 'pdftoolkit-v10';
+const CACHE = 'pdftoolkit-v13';
 const CORE = [
   '/',
   '/index.html',
-  '/css/style.css?v=12.32',
-  '/js/main.js?v=12.32',
+  '/css/style.css?v=13',
+  '/js/main.js?v=13',
+  '/assets/mark-paper.svg',
+  '/assets/paper-desk.svg',
+  '/js/desk.js?v=13',
+  '/js/tools/merge.js?v=13',
+  '/js/tools/split.js?v=13',
   '/manifest.json'
 ];
 
@@ -22,7 +27,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith('pdftoolkit-') && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -44,7 +49,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((function () {
     const url = new URL(req.url);
     const isVersioned = /[?&]v=/.test(url.search);
-    if (isVersioned) return fetch(req);
+    if (isVersioned && !CORE.includes(url.pathname + url.search)) return fetch(req);
     return caches.match(req).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
