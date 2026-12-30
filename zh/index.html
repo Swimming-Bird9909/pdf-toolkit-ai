@@ -87,6 +87,14 @@
     }
   ]
 }</script>
+<script defer src="/js/check-sign.js"></script>
+<style>
+.steps>div{min-width:0}.sign-check{border-top:1px solid var(--border);margin-top:12px;padding-top:6px;line-height:1.6}
+.sign-check summary{font-weight:600;cursor:pointer;padding:10px 0;min-height:44px}
+.sign-check input{display:block;width:100%;min-height:44px;margin-top:8px;font-size:16px}
+.sign-check input::file-selector-button{cursor:pointer;min-height:44px;padding:0 12px;border-radius:10px;background:var(--text);color:var(--bg);border:none}
+.sign-check p{margin:8px 0 12px}.sign-check[open]{padding-top:8px}
+</style>
 </head>
 <body class="desk">
 <nav class="navbar"><div class="container nav-inner">
@@ -196,7 +204,7 @@
     </article>
   </div><p role="status" id="saveHint"></p></section>
 <section class="workflows" id="features"><div class="container">
-  <h2>常见任务</h2><div class="steps"><div><h3>发送大附件</h3><ol><li><a href="tools/remove-pages.html">删除多余页面</a></li><li><a href="tools/compress.html">压缩文件</a></li><li><a href="blog/compress-pdf-for-email.html">查看附件指南</a></li></ol></div><div><h3>提交求职材料</h3><ol><li><a href="tools/resume-pdf.html">制作简历</a></li><li><a href="tools/merge.html">合并证明材料</a></li><li><a href="tools/remove-metadata.html">清除文档属性</a></li></ol></div><div><h3>客户结算</h3><ol><li><a href="tools/invoice-pdf.html">制作账单</a></li><li><a href="tools/merge.html">合并收据</a></li><li><a href="https://fillsign.wezzik.com/">填写和签署 ↗</a></li></ol></div></div></div></section><section id="faq" class="container questions"><h2>常见问题</h2><details><summary>合并和拆分需要付费吗？</summary><p>这两项都免费。选择合并或拆分，选好文件再下载即可，无需注册，也不会添加水印。</p></details><details><summary>文件在哪里处理？</summary><p>合并与拆分都在本机完成。如果你连接了人工智能服务，文档文字可能会发给该服务商。处理敏感资料前请先查看工具设置。</p></details><details><summary>如何只取出几页？</summary><p>在拆分工具中输入 1-3, 5，即可生成两份文件，一份含前三页，另一份仅含第五页。下载后解压即可。</p></details><details><summary>大文件处理失败怎么办？</summary><p>可使用可用内存较多的电脑浏览器。若要满足上传限制，请压缩副本，提交前检查大小和清晰度。</p></details></section>
+  <h2>常见任务</h2><div class="steps"><div><h3>发送大附件</h3><ol><li><a href="tools/remove-pages.html">删除多余页面</a></li><li><a href="tools/compress.html">压缩文件</a></li><li><a href="blog/compress-pdf-for-email.html">查看附件指南</a></li></ol></div><div><h3>提交求职材料</h3><ol><li><a href="tools/resume-pdf.html">制作简历</a></li><li><a href="tools/merge.html">合并证明材料</a></li><li><a href="tools/remove-metadata.html">清除文档属性</a></li></ol></div><div><h3>客户结算</h3><ol><li><a href="tools/invoice-pdf.html">制作账单</a></li><li><a href="tools/merge.html">合并收据</a></li><li><a href="https://fillsign.wezzik.com/">填写和签署 ↗</a></li></ol><details class="sign-check"><summary>签署前检查文件</summary><p id="check-sign-help">一次一份，最多 20 MB、50 页。签名是可见标记，不验证身份。检查在本机完成，文件不会自动传给签署站。</p><label for="check-sign-file">选择文件检查页数</label><input type="file" accept=".pdf,application/pdf" id="check-sign-file" aria-describedby="check-sign-help"><p id="check-sign-state" role="status"></p><a href="tools/split.html">拆分文件</a> · <a href="tools/compress.html">压缩文件</a></details></div></div></div></section><section id="faq" class="container questions"><h2>常见问题</h2><details><summary>合并和拆分需要付费吗？</summary><p>这两项都免费。选择合并或拆分，选好文件再下载即可，无需注册，也不会添加水印。</p></details><details><summary>文件在哪里处理？</summary><p>合并与拆分都在本机完成。如果你连接了人工智能服务，文档文字可能会发给该服务商。处理敏感资料前请先查看工具设置。</p></details><details><summary>如何只取出几页？</summary><p>在拆分工具中输入 1-3, 5，即可生成两份文件，一份含前三页，另一份仅含第五页。下载后解压即可。</p></details><details><summary>大文件处理失败怎么办？</summary><p>可使用可用内存较多的电脑浏览器。若要满足上传限制，请压缩副本，提交前检查大小和清晰度。</p></details></section>
 <section class="section newsletter">
   <div class="container">
     <h2>把新 PDF 指南送到你的邮箱</h2>
