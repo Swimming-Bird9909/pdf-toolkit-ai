@@ -8,6 +8,8 @@
   'use strict';
 
   let currentFile = null;
+  let busy = false;
+  const zh = document.documentElement.lang.startsWith('zh');
   const btn = document.getElementById('btnCompress');
   const btnReset = document.getElementById('btnReset');
   const presetSel = document.getElementById('preset');
@@ -20,15 +22,35 @@
   });
 
   window.initDropzone('#dz', (files) => {
+    if (busy) return;
     currentFile = files[0];
+    document.querySelector('#dz input').value = '';
+    clearOutput();
+    if (!currentFile.size || (!/\.pdf$/i.test(currentFile.name) && currentFile.type !== 'application/pdf')) {
+      btn.disabled = true;
+      currentFile = null;
+      document.getElementById('fileList').textContent = zh ? '请选择非空 PDF 文件。' : 'Select a non-empty PDF.';
+      return;
+    }
     window.renderFileList('#fileList', [currentFile]);
     btn.disabled = false;
   });
 
+  function clearOutput() {
+    document.getElementById('result').replaceChildren();
+    document.getElementById('result').classList.remove('active');
+    document.getElementById('progress').classList.remove('active');
+  }
+  document.querySelector('.options-panel').addEventListener('input', clearOutput);
+  const picker = document.querySelector('#dz input');
+  if (picker.files.length) picker.dispatchEvent(new Event('change'));
   if (btnReset) btnReset.addEventListener('click', () => location.reload());
 
   if (btn) btn.addEventListener('click', async () => {
-    if (!currentFile) return;
+    if (!currentFile || busy) return;
+    busy = true;
+    picker.disabled = true;
+    document.querySelector('.options-panel').inert = true;
     btn.disabled = true;
     btn.innerHTML = '<span class="loader"></span> Compressing…';
     document.getElementById('result').classList.remove('active');
@@ -37,7 +59,8 @@
       const targetKb = getTargetKb();
       const arrayBuf = await window.readFileBuffer(currentFile);
       const result = await compressToTarget(arrayBuf, targetKb);
-      const filename = (outName.value || 'compressed.pdf').trim();
+      const name = outName.value.trim().replace(/[\\/:*?"<>|]/g, '_') || 'compressed.pdf';
+      const filename = /\.pdf$/i.test(name) ? name : name + '.pdf';
 
       const ratio = (1 - result.bytes.byteLength / arrayBuf.byteLength) * 100;
       window.setProgress('#progress', 100, 'Done');
@@ -112,8 +135,9 @@
 
       window.showResult('#result', `
         ${statusHtml}
-        <button class="btn btn-primary" id="dlBtn" style="margin-top:.6rem">⬇ Download ${filename}</button>
+        <button class="btn btn-primary" id="dlBtn" style="margin-top:.6rem"></button>
       `);
+      document.getElementById('dlBtn').textContent = (zh ? '下载 ' : 'Download ') + filename;
       document.getElementById('dlBtn').addEventListener('click', () => {
         window.downloadBlob(result.bytes, filename, 'application/pdf');
       });
@@ -121,9 +145,12 @@
       console.error(err);
       window.showResult('#result', `
         <h4 style="color:var(--danger)">❌ Compression failed</h4>
-        <p class="soft">${err.message || err}</p>
+        <p class="soft">Check that the file is readable and try again.</p>
       `);
     } finally {
+      busy = false;
+      picker.disabled = false;
+      document.querySelector('.options-panel').inert = false;
       btn.disabled = false;
       btn.innerHTML = '🗜️ Compress PDF';
     }

@@ -41,7 +41,8 @@
       </div>
       <div class="field" style="grid-column:1/-1;">
         <label>Optional: OpenAI API key (for higher-quality summary). Leave empty for local-only.</label>
-        <input type="password" id="apiKey" placeholder="sk-... (optional, stored only in your browser)" />
+        <input type="password" id="apiKey" autocomplete="off" placeholder="sk-..." />
+        <small>${document.documentElement.lang.startsWith('zh') ? '填入密钥后，部分原文及摘要会发给 OpenAI。仅需本机处理请留空。' : 'With a key, excerpts and the draft are sent to OpenAI. Leave blank for local processing.'}</small>
       </div>
     </div>
   `;

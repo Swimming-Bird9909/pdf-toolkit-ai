@@ -196,9 +196,23 @@
     });
     dz.addEventListener('drop', function (e) {
       var files = e.dataTransfer && e.dataTransfer.files;
+      if (!input || input.disabled) return;
+      if (!input.multiple && files && files.length > 1) {
+        let note = dz.querySelector('.file-warning');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'file-warning';
+          note.setAttribute('role', 'alert');
+          dz.appendChild(note);
+        }
+        note.textContent = pathIsZh(location.pathname) ? '每次仅处理一份文件，请重新选择。' : 'Choose one file at a time. No files were added.';
+        return;
+      }
+      dz.querySelector('.file-warning')?.remove();
       if (files && files.length) cb(files);
     });
     if (input) input.addEventListener('change', function (e) {
+      dz.querySelector('.file-warning')?.remove();
       if (e.target.files && e.target.files.length) cb(e.target.files);
     });
   };
@@ -253,7 +267,10 @@
     libCache[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = src; s.onload = function () { resolve(window[globalName]); };
-      s.onerror = reject;
+      s.onerror = function () {
+        delete libCache[src];
+        reject(new Error(pathIsZh(location.pathname) ? '组件加载失败，请检查网络后重试。' : 'Could not load the tool. Check your connection and retry.'));
+      };
       document.head.appendChild(s);
     });
     return libCache[src];
@@ -267,11 +284,11 @@
       });
   };
   window.loadPdfLib = function () { return loadLib('PDFLib',
-    'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'); };
+    '/js/pdf-merge/pdf-lib-1.17.1.min.js'); };
   window.loadFontkit = function () { return loadLib('fontkit',
     'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js'); };
   window.loadJSZip = function () { return loadLib('JSZip',
-    'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'); };
+    '/js/pdf-split/jszip-3.10.1.min.js'); };
   window.loadTesseract = function () { return loadLib('Tesseract',
     'https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js'); };
 
@@ -283,6 +300,33 @@
     if (!navInner) return;
     var isZh = pathIsZh(location.pathname);
 
+    const brand = navInner.querySelector('.brand');
+    if (brand) brand.setAttribute('aria-label', isZh ? '文档工具首页' : 'PDF Toolkit AI home');
+    const links = navInner.querySelector('.nav-links');
+    if (links && links.children.length) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'nav-toggle';
+      toggle.setAttribute('aria-label', isZh ? '导航菜单' : 'Menu');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="1.8" d="M2 5h16M2 10h16M2 15h16"/></svg>';
+      links.before(toggle);
+      const menu = value => {
+        toggle.setAttribute('aria-expanded', value);
+        links.classList.toggle('expanded', value);
+      };
+      toggle.onclick = () => menu(!links.classList.contains('expanded'));
+      document.addEventListener('click', e => { if (!toggle.contains(e.target)) menu(false); });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && links.classList.contains('expanded')) {
+          menu(false);
+          toggle.focus();
+        }
+      });
+      navInner.addEventListener('focusout', e => {
+        if (!links.contains(e.relatedTarget) && !toggle.contains(e.relatedTarget)) menu(false);
+      });
+    }
     var IDX = [
       { ic:'🗜️', u:'tools/compress.html',
         e:{t:'Compress PDF', k:'compress shrink reduce size smaller 100kb optimize', d:'Make a PDF smaller, keep quality'},
@@ -373,10 +417,10 @@
         '<div class="nav-search__hint">' + (isZh ? '↑↓ 选择 · Enter 打开 · Esc 关闭' : '↑↓ navigate · Enter open · Esc close') + '</div>' +
       '</div>';
 
-    // Anchor to <body> so the floating widget sits in the viewport top-right
-    // regardless of where it would otherwise land in the DOM tree.
-    document.body.appendChild(box);
-
+    const navigation = document.querySelector('.nav-inner .nav-cta');
+    if (navigation) navigation.before(box);
+    else document.body.appendChild(box);
+    var panel = box.querySelector('.nav-search__panel');
     var pill = box.querySelector('.nav-search__pill');
     var input = box.querySelector('.nav-search__input');
     var clearBtn = box.querySelector('.nav-search__clear');
@@ -427,6 +471,7 @@
       box.classList.add('nav-search--open');
       pill.setAttribute('aria-expanded', 'true');
       panel.hidden = false;
+      render('');
       // Defer focus to next frame so the transition can start smoothly.
       setTimeout(function () { input.focus(); }, 10);
     }
@@ -483,17 +528,16 @@
     input.addEventListener('input', function () {
       var v = input.value.trim();
       clearBtn.hidden = !v;
-      if (!v) { resultsBox.innerHTML = ''; active = -1; return; }
       render(v);
     });
     input.addEventListener('focus', function () { if (input.value.trim()) render(input.value.trim()); });
-    clearBtn.addEventListener('click', function () { input.value = ''; clearBtn.hidden = true; resultsBox.innerHTML = ''; input.focus(); });
+    clearBtn.addEventListener('click', function () { input.value = ''; clearBtn.hidden = true; render(''); input.focus(); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
       else if (e.key === 'Enter') {
         if (active >= 0 && results[active]) { e.preventDefault(); window.location.assign(absUrl(results[active].item.u)); }
-      } else if (e.key === 'Escape') { e.preventDefault(); closePanel(); }
+      } else if (e.key === 'Escape') { e.preventDefault(); closePanel(); pill.focus(); }
     });
 
     // Click outside the widget closes the panel.
@@ -501,6 +545,7 @@
 
     // Global keyboard shortcuts: Cmd/Ctrl+K and "/" expand & focus the panel.
     document.addEventListener('keydown', function (e) {
+      if (document.querySelector('dialog[open]')) return;
       if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
         e.preventDefault();
         openPanel();

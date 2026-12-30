@@ -1,4 +1,4 @@
-(function () {
+window.startSplit = function () {
   'use strict';
 
   const zh=document.documentElement.lang.startsWith('zh');
@@ -44,7 +44,11 @@
     heading.textContent = title;
     detail.textContent = message;
     result.replaceChildren(heading, detail);
+    result.classList.remove('is-error');
     result.classList.add('active');
+    requestAnimationFrame(() => {
+      if (result.isConnected && result.classList.contains('active')) result.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   function setBusy(value) {
@@ -64,6 +68,7 @@
     stopWorker();
     progress.classList.remove('active');
     showResult((zh?'拆分失败':'Split failed'), message);
+    result.classList.add('is-error');
     setBusy(false);
   }
 
@@ -82,10 +87,11 @@
     if (!next || busy) return;
     input.value = '';
     result.classList.remove('active');
+    result.replaceChildren();
     progress.classList.remove('active');
-    if (!/\.pdf$/i.test(next.name) && next.type !== 'application/pdf') {
+    if (!next.size || (!/\.pdf$/i.test(next.name) && next.type !== 'application/pdf')) {
       file = undefined;
-      list.textContent = (zh?'请选择一份 PDF 文件。':'Please choose a PDF file.');
+      list.textContent = (zh?'请选择一份非空的 PDF 文件。':'Please choose a non-empty PDF file.');
       setBusy(false);
       return;
     }
@@ -105,7 +111,13 @@
     dropzone.addEventListener(type, event => {
       event.preventDefault();
       dropzone.classList.toggle('dragover', !busy && (type === 'dragenter' || type === 'dragover'));
-      if (type === 'drop') selectFile(event.dataTransfer?.files[0]);
+      if (type === 'drop' && !busy) {
+        const files = event.dataTransfer?.files;
+        if (files?.length > 1) {
+          reset.click();
+          list.textContent = zh ? '每次只能拆分一份文件。' : 'Drop just one PDF at a time.';
+        } else selectFile(files?.[0]);
+      }
     });
   }
   updateMode();
@@ -123,6 +135,7 @@
     }
     updateMode();
     result.classList.remove('active');
+    result.replaceChildren();
     progress.classList.remove('active');
     setBusy(false);
   });
@@ -159,7 +172,7 @@
         download.type = 'button';
         download.id = 'dlBtn';
         download.className = 'btn btn-primary';
-        download.textContent = (zh?'下载压缩包':'⬇ Download all (ZIP)');
+        download.textContent = (zh?'下载压缩包':'Download all (ZIP)');
         download.addEventListener('click', () => {
           const href = URL.createObjectURL(new Blob([data.bytes], { type: 'application/zip' }));
           const link = document.createElement('a');
@@ -171,6 +184,47 @@
           setTimeout(() => URL.revokeObjectURL(href), 1500);
         });
         result.appendChild(download);
+        // 只在用户选择单独下载时解包，避免重复占用内存。
+        const individual = document.createElement('details');
+        individual.className = 'individual';
+        const title = document.createElement('summary');
+        title.textContent = zh ? '单独下载 PDF 文件' : 'Download individual PDFs';
+        individual.appendChild(title);
+        const info = document.createElement('div');
+        info.setAttribute('role', 'status');
+        individual.appendChild(info);
+        let loading = false;
+        individual.ontoggle = async () => {
+          if (!individual.open || loading) return;
+          loading = true;
+          info.textContent = zh ? '正在读取文件…' : 'Opening files…';
+          try {
+            const zip = await window.loadJSZip();
+            const archive = await zip.loadAsync(data.bytes);
+            info.replaceChildren();
+            for (const entry of Object.values(archive.files)) {
+              if (entry.dir) continue;
+              const save = document.createElement('button');
+              save.type = 'button';
+              save.className = 'btn btn-ghost';
+              save.textContent = entry.name;
+              save.onclick = async () => {
+                save.disabled = true;
+                try {
+                  const pdf = await entry.async('uint8array');
+                  window.downloadBlob(pdf, entry.name, 'application/pdf');
+                } catch {
+                  info.textContent = zh ? '请下载完整压缩包。' : 'Download the full ZIP instead.';
+                } finally { save.disabled = false; }
+              };
+              individual.appendChild(save);
+            }
+          } catch {
+            loading = false;
+            info.textContent = zh ? '请重试或下载完整压缩包。' : 'Try again or download the full ZIP.';
+          }
+        };
+        result.appendChild(individual);
         stopWorker();
         setBusy(false);
       };
@@ -179,4 +233,5 @@
       fail(error.message);
     }
   });
-})();
+};
+if (document.getElementById("dz")) window.startSplit();

@@ -16,8 +16,8 @@
 <meta property="og:description" content="几秒钟为合同、论文和长报告生成简洁的 AI 摘要。设备端运行，PDF 不会上传到任何地方。无需注册、无使用次数限制。" />
 <meta name="robots" content="index, follow" />
 <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
-<link rel="preload" as="style" href="/css/style.css?v=12.41">
-<link rel="stylesheet" href="/css/style.css?v=12.41" />
+<link rel="preload" as="style" href="/css/style.css?v=13">
+<link rel="stylesheet" href="/css/style.css?v=13" />
 
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -70,7 +70,7 @@
       "name": "Does AI Summary send my PDF to a server?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Text extraction (pdf.js) and the ranking algorithm (TF-IDF + MMR) both run in your browser. There are zero API calls to OpenAI or Google."
+        "text": "默认在本机生成摘要。填写个人密钥后，部分文档文字和摘要草稿会发送给 OpenAI 进行润色。处理敏感文档时请留空。"
       }
     },
     {
@@ -145,7 +145,7 @@
 
 <header class="tool-hero">
   <div class="container">
-    <div class="hero-badges"><span class="dot"></span><span>100% 私密 — 文件始终留在你的浏览器</span></div>
+    <div class="hero-badges"><span class="dot"></span><span>默认本机处理，可选在线润色</span></div>
     <h1>用 AI 总结 PDF</h1>
     <p>拖入 PDF，几秒即可得到简洁摘要。适用于合同、论文、报告。</p>
   </div>
@@ -156,8 +156,8 @@
     <div class="dropzone" id="dz">
       <span class="icon">📄</span>
       <h3>将 PDF 拖到此处</h3>
-      <p>或点击浏览 · 最大 50MB（免费）/ 500MB（专业版）</p>
-      <input type="file" accept="application/pdf,.pdf" multiple />
+      <p>也可点击选择文件。处理大文件时，建议使用电脑。</p>
+      <input type="file" aria-label="选择文件" accept="application/pdf,.pdf" />
     </div>
 
     <div class="options-panel" id="options">
@@ -183,12 +183,12 @@
     <h2>关于本工具</h2>
     <p>为任意 PDF 生成简洁的 AI 摘要。适用于合同、研究论文和报告。免费、私密，本地运行。</p>
     <h3>隐私</h3>
-    <p>一切都在你的浏览器中用 pdf-lib 和 pdf.js 运行。文件从不上传服务器。打开开发者工具 → 网络，你会看到本页面零流量。</p>
+    <p>默认在本机生成摘要。填写个人密钥后，部分文档文字和摘要草稿会发送给 OpenAI 进行润色。处理敏感文档时请留空。</p>
     <h3>提示</h3>
     <ul>
       <li>使用 Chrome、Edge 或 Safari 以获得最佳性能。</li>
       <li>处理超大文件（100+ 页）时，关闭其他标签页以释放内存。</li>
-      <li>需要批量处理？升级到专业版 — 不限文件数量，单个最大 500MB。</li>
+
     </ul>
   </section>
 </main>
@@ -212,7 +212,7 @@
       <div class="faq">
         <details>
           <summary>AI 摘要会把我的 PDF 上传到服务器吗？</summary>
-          <p>不会。文本提取（pdf.js）与排序算法（TF-IDF + MMR）都在你的浏览器中运行，绝不调用 OpenAI 或 Google 的 API。</p>
+          <p>默认在本机生成摘要。填写个人密钥后，部分文档文字和摘要草稿会发送给 OpenAI 进行润色。处理敏感文档时请留空。</p>
         </details>
         <details>
           <summary>摘要的准确度如何？</summary>
@@ -287,9 +287,9 @@
     </div>
 </footer>
 
-<script defer src="/js/main.js?v=12.32"></script>
-<script defer src="/js/tools/ai-summary.js"></script>
-  <script defer src="/js/feedback.js"></script>
+<script defer src="/js/main.js?v=13"></script>
+<script defer src="/js/tools/ai-summary.js?v=13"></script>
+  <script defer src="/js/feedback.js?v=13"></script>
   <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>
 </html>
