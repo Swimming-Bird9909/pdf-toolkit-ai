@@ -35,7 +35,7 @@
   "name": "PDF Toolkit AI",
   "url": "https://wezzik.com/",
   "logo": "https://wezzik.com/assets/icons/favicon.svg",
-  "email": "hello@wezzik.com",
+  "email": "qiuliang087@gmail.com",
   "sameAs": [
     "https://github.com/Swimming-Bird9909/pdf-toolkit-ai"
   ]
@@ -70,22 +70,22 @@
 </nav>
 
 <main class="container section">
-  <article class="prose" style="max-width:760px;">
+  <article class="prose" style="max-width:760px;width:calc(100% - 32px);margin-inline:auto;overflow-wrap:anywhere;">
     <h1>Contact us</h1>
     <p>We read every message. Whether you found a bug, want a feature, have a partnership idea, or just want to say hi — drop us a line and we'll usually get back within a few business days.</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0 36px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:28px 0 36px;">
       <div class="card" style="padding:20px;">
         <h3 style="margin:0 0 6px;">📧 Email</h3>
         <p class="soft" style="margin:0;font-size:14px;">Primary:</p>
-        <p style="margin:4px 0 0;"><a href="mailto:hello@wezzik.com"><strong>hello@wezzik.com</strong></a></p>
+        <p style="margin:0;"><a style="display:inline-flex;align-items:center;min-height:44px;max-width:100%;" href="mailto:qiuliang087@gmail.com"><strong>qiuliang087@gmail.com</strong></a></p>
         <p class="soft" style="margin:12px 0 0;font-size:13px;">Backup:</p>
-        <p style="margin:4px 0 0;"><a href="mailto:qiuliang087@gmail.com"><strong>qiuliang087@gmail.com</strong></a></p>
+        <p style="margin:0;"><a style="display:inline-flex;align-items:center;min-height:44px;max-width:100%;" href="mailto:hello@wezzik.com"><strong>hello@wezzik.com</strong></a></p>
       </div>
 
       <div class="card" style="padding:20px;">
         <h3 style="margin:0 0 6px;">💬 Feedback widget</h3>
-        <p class="soft" style="margin:0;font-size:14px;">Look for the <strong>Share Your Voice</strong> button in the top-right of any page — fastest way to reach us about a specific tool.</p>
+        <p class="soft" style="margin:0;font-size:14px;">Choose Feedback in the header or mobile menu to include the current tool’s page address in your email.</p>
       </div>
 
       <div class="card" style="padding:20px;">
@@ -94,27 +94,22 @@
       </div>
     </div>
 
-    <h2>Send a direct message</h2>
-    <p>Use the form below — it goes straight to our inbox. We don't store anything; the form posts to FormSubmit (no signup, no tracking).</p>
+    <h2>Write us an email</h2>
+    <p>Open your email app with a draft, review it and press Send there. If the app does not open, copy your message into your preferred email service.</p>
 
-    <form id="contactForm" style="display:grid;gap:14px;margin:24px 0 12px;max-width:560px;">
-      <input type="hidden" name="_subject" value="[wezzik.com Contact Form] New message" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="text" name="_honey" value="" style="display:none;" />
-
+    <form id="contactForm" method="post" hidden>
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">Your name</span>
+        <span style="font-size:15px;font-weight:500;">Your name</span>
         <input type="text" name="name" required maxlength="80" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;" />
       </label>
 
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">Your email <span style="color:var(--text-muted);font-weight:400;">(so we can reply)</span></span>
+        <span style="font-size:15px;font-weight:500;">Your email <span style="color:var(--text-soft);font-weight:400;">(so we can reply)</span></span>
         <input type="email" name="email" required maxlength="120" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;" />
       </label>
 
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">What's this about?</span>
+        <span style="font-size:15px;font-weight:500;">What's this about?</span>
         <select name="topic" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;">
           <option value="bug">Bug report</option>
           <option value="feature">Feature request</option>
@@ -124,12 +119,11 @@
       </label>
 
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">Message</span>
+        <span style="font-size:15px;font-weight:500;">Message</span>
         <textarea name="message" required rows="6" maxlength="2000" placeholder="For bugs, please include: which tool, browser, file size, and what you expected vs what happened." style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;resize:vertical;"></textarea>
       </label>
 
-      <button type="submit" id="contactSubmit" class="btn btn-primary" style="justify-self:start;padding:10px 22px;">Send message →</button>
-      <p id="contactStatus" class="soft" style="margin:0;font-size:13px;"></p>
+      <div class="mail-actions"></div>
     </form>
 
     <h2>Common reasons people write</h2>
@@ -199,45 +193,8 @@
     </div>
 </footer>
 
-<script>
-(function() {
-  'use strict';
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('contactStatus');
-  const btn = document.getElementById('contactSubmit');
-  if (!form) return;
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    status.textContent = '';
-    try {
-      const data = new FormData(form);
-      const res = await fetch('https://formsubmit.co/ajax/qiuliang087@gmail.com', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: data
-      });
-      if (res.ok) {
-        form.reset();
-        status.style.color = 'var(--success, #10b981)';
-        status.textContent = '✓ Message sent — we\'ll reply within a few business days.';
-      } else {
-        throw new Error('HTTP ' + res.status);
-      }
-    } catch (err) {
-      status.style.color = 'var(--danger, #ef4444)';
-      status.textContent = '✗ Could not send. Please email hello@wezzik.com directly.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Send message →';
-    }
-  });
-})();
-</script>
-
 <script defer src="js/main.js?v=13"></script>
-<script defer src="/js/feedback.js?v=13"></script>
+<script defer src="/js/feedback.js?v=20261231-mail"></script>
 <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>
 </html>

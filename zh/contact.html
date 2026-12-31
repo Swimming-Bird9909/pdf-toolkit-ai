@@ -36,7 +36,7 @@
   "name": "PDF Toolkit AI",
   "url": "https://wezzik.com/",
   "logo": "https://wezzik.com/assets/icons/favicon.svg",
-  "email": "hello@wezzik.com",
+  "email": "qiuliang087@gmail.com",
   "sameAs": [
     "https://github.com/Swimming-Bird9909/pdf-toolkit-ai"
   ]
@@ -71,22 +71,22 @@
 </nav>
 
 <main class="container section">
-  <article class="prose" style="max-width:760px;">
+  <article class="prose" style="max-width:760px;width:calc(100% - 32px);margin-inline:auto;overflow-wrap:anywhere;">
     <h1>联系我们</h1>
     <p>我们阅读每一条消息。无论你发现了 Bug、想要某个功能、有合作想法，还是只想打个招呼——给我们留言，通常会在几个工作日内回复。</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0 36px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:28px 0 36px;">
       <div class="card" style="padding:20px;">
         <h3 style="margin:0 0 6px;">📧 邮箱</h3>
         <p class="soft" style="margin:0;font-size:14px;">主邮箱：</p>
-        <p style="margin:4px 0 0;"><a href="mailto:hello@wezzik.com"><strong>hello@wezzik.com</strong></a></p>
+        <p style="margin:0;"><a style="display:inline-flex;align-items:center;min-height:44px;max-width:100%;" href="mailto:qiuliang087@gmail.com"><strong>qiuliang087@gmail.com</strong></a></p>
         <p class="soft" style="margin:12px 0 0;font-size:13px;">备用：</p>
-        <p style="margin:4px 0 0;"><a href="mailto:qiuliang087@gmail.com"><strong>qiuliang087@gmail.com</strong></a></p>
+        <p style="margin:0;"><a style="display:inline-flex;align-items:center;min-height:44px;max-width:100%;" href="mailto:hello@wezzik.com"><strong>hello@wezzik.com</strong></a></p>
       </div>
 
       <div class="card" style="padding:20px;">
         <h3 style="margin:0 0 6px;">💬 反馈组件</h3>
-        <p class="soft" style="margin:0;font-size:14px;">请留意任意页面右上角的 <strong>Share Your Voice</strong> 按钮——就特定工具联系我们的最快方式。</p>
+        <p class="soft" style="margin:0;font-size:14px;">在页面顶部或手机菜单中选择“反馈”，可在邮件中附上当前工具的页面地址。</p>
       </div>
 
       <div class="card" style="padding:20px;">
@@ -95,27 +95,22 @@
       </div>
     </div>
 
-    <h2>发送直接消息</h2>
-    <p>使用下面的表单——它会直接发到我们的收件箱。我们不存储任何内容；表单提交至 FormSubmit（无需注册、无追踪）。</p>
+    <h2>写邮件给我们</h2>
+    <p>填写后打开邮箱，检查邮件内容，再点击邮箱里的“发送”。如果没有打开写信窗口，可以复制留言，粘贴到常用邮箱中发送。</p>
 
-    <form id="contactForm" style="display:grid;gap:14px;margin:24px 0 12px;max-width:560px;">
-      <input type="hidden" name="_subject" value="[wezzik.com Contact Form] New message" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="text" name="_honey" value="" style="display:none;" />
-
+    <form id="contactForm" method="post" hidden>
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">你的姓名</span>
+        <span style="font-size:15px;font-weight:500;">你的姓名</span>
         <input type="text" name="name" required maxlength="80" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;" />
       </label>
 
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">你的邮箱 <span style="color:var(--text-muted);font-weight:400;">（便于我们回复）</span></span>
+        <span style="font-size:15px;font-weight:500;">你的邮箱 <span style="color:var(--text-soft);font-weight:400;">（便于我们回复）</span></span>
         <input type="email" name="email" required maxlength="120" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;" />
       </label>
 
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">这是关于？</span>
+        <span style="font-size:15px;font-weight:500;">反馈类型</span>
         <select name="topic" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;">
           <option value="bug">错误报告</option>
           <option value="feature">功能建议</option>
@@ -125,12 +120,11 @@
       </label>
 
       <label style="display:grid;gap:6px;">
-        <span style="font-size:13px;font-weight:500;">留言内容</span>
+        <span style="font-size:15px;font-weight:500;">留言内容</span>
         <textarea name="message" required rows="6" maxlength="2000" placeholder="报告 Bug 时请包含：使用的工具、浏览器、文件大小，以及你的预期与实际结果。" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg-elev);color:var(--text);font-size:14px;font-family:inherit;resize:vertical;"></textarea>
       </label>
 
-      <button type="submit" id="contactSubmit" class="btn btn-primary" style="justify-self:start;padding:10px 22px;">发送消息 →</button>
-      <p id="contactStatus" class="soft" style="margin:0;font-size:13px;"></p>
+      <div class="mail-actions"></div>
     </form>
 
     <h2>用户常见的来信原因</h2>
@@ -200,45 +194,8 @@
     </div>
 </footer>
 
-<script>
-(function() {
-  'use strict';
-  const form = document.getElementById('contactForm');
-  const status = document.getElementById('contactStatus');
-  const btn = document.getElementById('contactSubmit');
-  if (!form) return;
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    btn.disabled = true;
-    btn.textContent = '发送中…';
-    status.textContent = '';
-    try {
-      const data = new FormData(form);
-      const res = await fetch('https://formsubmit.co/ajax/qiuliang087@gmail.com', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: data
-      });
-      if (res.ok) {
-        form.reset();
-        status.style.color = 'var(--success, #10b981)';
-        status.textContent = '✓ 消息已发送——我们将在几个工作日内回复。';
-      } else {
-        throw new Error('HTTP ' + res.status);
-      }
-    } catch (err) {
-      status.style.color = 'var(--danger, #ef4444)';
-      status.textContent = '✗ 发送失败，请直接发邮件至 hello@wezzik.com。';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '发送消息 →';
-    }
-  });
-})();
-</script>
-
 <script defer src="/js/main.js?v=13"></script>
-<script defer src="/js/feedback.js?v=13"></script>
+<script defer src="/js/feedback.js?v=20261231-mail"></script>
 <script defer src="/js/visitor-counter.js?v=12.33"></script>
 </body>
 </html>
