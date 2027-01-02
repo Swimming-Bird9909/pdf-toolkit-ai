@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="referrer" content="origin"><body style="margin:0;overflow:hidden"><script>var atOptions={key:"ed607faec4a11e337e204824a170060f",format:"iframe",height:50,width:320,params:{}};
+const detect=new MutationObserver(()=>{
+  const ad=document.querySelector('iframe,img,a[href]');
+  if(!ad)return;
+  detect.disconnect();
+  ad.addEventListener('load',()=>parent.postMessage('wz-ready','*'),{once:true});
+  if(ad.tagName==='A'||ad.complete)parent.postMessage('wz-ready','*');
+});
+detect.observe(document.body,{subtree:true,childList:true});</script><script>if (top !== self && parent === top && window.origin === "null" && document.referrer === location.origin + "/" && location.hostname === "wezzik.com") {
+  document.write("<script data-cfasync=\"false\" src=\"https://bauval.org/22/ed607faec4a11e337e204824a170060f\"><\/script>");
+}</script></body>

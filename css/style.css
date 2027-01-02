@@ -2272,3 +2272,8 @@ html:has(#quickDesk[open]) {overflow:hidden}
 .navbar .nav-links .feedback-trigger span {display:inline}
 .navbar .brand {min-width:44px;min-height:44px}
 .workspace .file-row .name {white-space:normal;overflow-wrap:anywhere}
+
+/* 窄屏改为纵向卡片时，避免内容被压缩到零高度。 */
+@media (max-width: 800px) {
+  .related-tools .grid .card, .related-guides .grid .card { flex: 0 0 auto; }
+}
